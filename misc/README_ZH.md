@@ -23,7 +23,7 @@ corepack pnpm zip:edge
 
 EXTrans 基于 [FluentRead 0.0.42](https://github.com/FluentRead/FluentRead/tree/6c7754a016890c3be13e583026ef47d69c95c836) 独立维护。2026-11-23 整理的改动包括默认启用本地翻译、在弹窗中提供本地与 API 设置入口、把网页译文改为常规字重，以及修复本地翻译时链接、术语和行内格式可能损坏的问题。网页翻译和视频字幕引擎来自 FluentRead。
 
-源码按 [GNU GPL v3](../LICENSE) 分发，原贡献者保留相应著作权。第三方组件和字体沿用各自的许可，详见[第三方声明](../public/third-party-notices/)和[字体署名](../assets/interface-fonts/NOTICE.md)。语言包单独下载。
+源码按 [GNU GPL v3](../LICENSE) 分发，原贡献者保留相应著作权。Edge 安装包中附有完整许可和[分支修改声明](../NOTICE)。第三方组件和字体沿用各自的许可，详见[第三方声明](../public/third-party-notices/)和[字体署名](../assets/interface-fonts/NOTICE.md)。语言包单独下载。
 
 <details>
 <summary>FluentRead 上游原始说明、商店链接、赞助及贡献者</summary>

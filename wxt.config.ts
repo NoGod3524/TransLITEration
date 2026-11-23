@@ -268,6 +268,8 @@ export function createExtensionManifest(
 
 
 // WXT 配置参考：https://wxt.dev/api/config.html
+const distributionNotices = ['LICENSE', 'NOTICE'] as const;
+
 export default defineConfig({
     modules: ['@wxt-dev/webextension-polyfill'],
     // Firefox 的开发 runner 使用一次性 profile；预置启动参数，避免每轮 UI
@@ -329,7 +331,7 @@ export default defineConfig({
         // WXT 0.21 将 includeSources 作为白名单。仅包含复现扩展和审核所需的
         // 文件，点文件只明确允许 .nvmrc，避免带入 .env 等本地配置。
         includeSources: [
-            '.nvmrc', 'LICENSE', 'README.md', 'PRIVACY.md', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'tsconfig.json', 'wxt.config.ts',
+            '.nvmrc', ...distributionNotices, 'README.md', 'PRIVACY.md', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'tsconfig.json', 'wxt.config.ts',
             'entrypoints/**', 'src/**', 'styles/**', 'assets/**', 'misc/**', 'public/**', 'scripts/**', 'patches/**',
             'docs/development/service-icons.md', 'docs/guide/deepseek-harness.md',
         ],
@@ -431,7 +433,9 @@ export default defineConfig({
             const boundaryEmojiBudget = browser === 'edge' ? 0 : 1_000;
             // 弹窗入口和安装名称占用 1 kB。本地模型保留行内标记使 Worker 增加 298 bytes，Firefox 的既有余量不足。
             const localEditionBudget = browser === 'firefox' ? 1_298 : 1_000;
-            await checkExtensionSize(wxt.config.outDir, budget + (dev ? 0 : courseCaptionBudget + youtubeEmbedBudget + aiPlatformDefaultRemovalBudget + sharedWhisperBudget + floatingLearningBudget + githubPullListHeadingBudget + legacyTranslationTextBudget + boundaryEmojiBudget + localEditionBudget));
+            // 精确计入随包分发的两个许可文件，代码和模型仍使用原有体积门槛。
+            const noticeBytes = distributionNotices.reduce((total, name) => total + fs.statSync(resolve(__dirname, name)).size, 0);
+            await checkExtensionSize(wxt.config.outDir, budget + noticeBytes + (dev ? 0 : courseCaptionBudget + youtubeEmbedBudget + aiPlatformDefaultRemovalBudget + sharedWhisperBudget + floatingLearningBudget + githubPullListHeadingBudget + legacyTranslationTextBudget + boundaryEmojiBudget + localEditionBudget));
         },
         'entrypoints:grouped': (_wxt, groups) => {
             groupModuleWorkers(groups);
@@ -445,6 +449,9 @@ export default defineConfig({
             }
         },
         'build:publicAssets': (wxt, files) => {
+            for (const name of distributionNotices) {
+                files.push({absoluteSrc: resolve(__dirname, name), relativeDest: name});
+            }
             files.push(...createSafariBackgroundPage(wxt.config));
             // 仅保留本地算法的许可；日语词典与印地语语言数据首次使用时下载校验并缓存。
             for (const [source, destination] of [['@faanau/kuromoji/LICENSE-2.0.txt','kuromoji-Apache-2.0.txt'],['@faanau/kuromoji/NOTICE.md','kuromoji-NOTICE.md'],['kuroshiro/LICENSE','kuroshiro-MIT.txt'],['pinyin-pro/LICENSE','pinyin-pro-MIT.txt'],['thai-rtgs/LICENSE','thai-rtgs-MIT.txt']]) {

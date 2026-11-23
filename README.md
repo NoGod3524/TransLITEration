@@ -23,7 +23,7 @@ Open `edge://extensions`, turn on **Developer mode**, choose **Load unpacked**, 
 
 EXTrans is an independently maintained fork of [FluentRead 0.0.42](https://github.com/FluentRead/FluentRead/tree/6c7754a016890c3be13e583026ef47d69c95c836). The changes prepared on 2026-11-23 make local translation the default, expose local and API settings in the popup, use regular-weight webpage translations, and preserve links, glossary entries and inline formatting during local translation. The webpage and video subtitle engines originate in FluentRead.
 
-The source is distributed under the [GNU GPL v3](./LICENSE). The original contributors retain their copyrights. Third-party components retain the terms listed in the [notices](./public/third-party-notices/) and [font credits](./assets/interface-fonts/NOTICE.md). Language packs download separately.
+The source is distributed under the [GNU GPL v3](./LICENSE). The Edge download includes the license and [fork notice](./NOTICE). The original contributors retain their copyrights. Third-party components retain the terms listed in the [notices](./public/third-party-notices/) and [font credits](./assets/interface-fonts/NOTICE.md). Language packs download separately.
 
 <details>
 <summary>Original FluentRead README, store listings, sponsors and contributors</summary>

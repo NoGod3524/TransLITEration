@@ -93,6 +93,10 @@ export async function verifyEdgeBuild({directory = path.join(root, '.output/edge
   const archive = archivePath ?? path.join(root, `.output/fluent-read-${version}-edge.zip`);
   const files = await listBuildFiles(directory);
   assert(files.includes('manifest.json') && files.includes('offscreen.html'), 'Edge 产物缺少清单或 offscreen 页面');
+  for (const name of ['LICENSE', 'NOTICE']) {
+    assert((await readFile(path.join(directory, name))).equals(await readFile(path.join(root, name))),
+      `Edge 产物的 ${name} 必须与源码一致`);
+  }
   const manifest = verifyEdgeManifest(JSON.parse(await readFile(path.join(directory, 'manifest.json'), 'utf8')), version);
   assert(files.includes(manifest.background.service_worker), 'Edge 产物缺少清单声明的后台脚本');
   verifyEdgeBackground(await readFile(path.join(directory, manifest.background.service_worker), 'utf8'));
