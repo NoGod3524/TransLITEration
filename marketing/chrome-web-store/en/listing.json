@@ -1,6 +1,6 @@
 {
-  "title": "FluentRead-流畅阅读",
-  "shortDescription": "Read web pages in two languages, translate selected text, and choose from multiple translation services.",
+  "title": "TransLITEration – Bilingual Web Translation",
+  "shortDescription": "Fast, lightweight bilingual pages. Translate visible paragraphs first and keep reading as you scroll, with the service you choose.",
   "descriptionFile": "description.txt",
   "language": "en",
   "sourceLanguageInScreenshots": "auto"

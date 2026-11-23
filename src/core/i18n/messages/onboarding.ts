@@ -5,7 +5,7 @@
  * 模块边界：本文件只有静态界面资源，不加载语言包、不访问配置或浏览器，也不注册部分语言包。
  */
 /** 七种界面语言和安装清单复用同一个产品名称，首启无需下载语言资源。 */
-export const productName = 'EXTrans';
+export const productName = 'TransLITEration';
 
 export const onboardingChineseMessages = {
     'language.saveFailed': '未能切换界面语言，请重试。',

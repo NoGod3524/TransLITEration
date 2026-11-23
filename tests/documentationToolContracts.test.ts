@@ -58,7 +58,7 @@ async function checker(root: string, script: string) {
         fs.writeFileSync(path.join(coverageRoot, sha256 + path.extname(script)), source);
         fs.appendFileSync(path.join(coverageRoot, 'executed-source-manifest.jsonl'), JSON.stringify({sourcePath, originalPath:path.join(sourceRoot,'scripts',script), sha256}) + '\n');
     }
-    fs.symlinkSync(path.join(repo, 'node_modules'), path.join(root, 'node_modules'), 'dir');
+    fs.symlinkSync(path.join(repo, 'node_modules'), path.join(root, 'node_modules'), process.platform === 'win32' ? 'junction' : 'dir');
     write(root, 'fs-count.cjs', `const fs=require('node:fs'),path=require('node:path');const base=path.join(process.cwd(),'docs');const start=process.hrtime.bigint();const counts={};for(const method of ['existsSync','statSync','realpathSync','readFileSync','readdirSync']){const original=fs[method];fs[method]=function(file,...args){if(String(file).startsWith(base))counts[method]=(counts[method]||0)+1;return original.call(this,file,...args);};}process.on('exit',()=>fs.writeFileSync('operations.json',JSON.stringify({counts,durationMs:Number(process.hrtime.bigint()-start)/1e6})));`);
     const result = await child(['--require',path.join(root, 'fs-count.cjs'),path.join(root, 'scripts', script)], root, script);
     recordProbe({family:'checker',script,sourceRoot,sourcePath,sourceSha256:createHash('sha256').update(source).digest('hex'),result});
@@ -88,13 +88,13 @@ function brandFixture(bilingual = false) {
 const workflow = '<ol class="ds"><li class="ds-current"><button type="button" aria-label="First" aria-current="step">1</button></li><li><button type="button" aria-label="Second">2</button></li><li><button type="button" aria-label="Third">3</button></li></ol>';
 function page(route: string, body: string) {
     const alternate = (route.startsWith('en/') ? route.slice(3) : 'en/' + route).replace(/index\.html$/, '').replace(/\.html$/, '');
-    const productName = route.startsWith('en/') ? 'FluentRead' : '流畅阅读';
+    const productName = 'TransLITEration';
     return `<!doctype html><html><head><title>${productName}</title><meta property="og:site_name" content="${productName}"><link rel="canonical" href="https://read.thinkstu.com/${route}"><link rel="alternate" hreflang="en" href="/${alternate}"></head><body><a class="bv-language" href="/${alternate}">Language</a>${body}</body></html>`;
 }
 function home(prefix: string) {
     const english = Boolean(prefix), slogan = taglines[english ? 'en-US' : 'zh-CN'];
-    return `<div class="bv-site"><header class="bv-home-header"><div class="bv-home-brand"><img src="/brand-icon.webp" width="96" height="96">${english ? 'FluentRead' : '流畅阅读'}</div></header>
-        <section class="bv-hero"><h1 class="bv-hero-slogan">${slogan}</h1><div class="bv-hero-intro"><span>${english ? 'FluentRead is an open-source browser extension for bilingual translation.' : '流畅阅读，一款开源的浏览器双语翻译插件'}</span></div><div class="bv-install-actions"><a class="bv-primary" href="https://example.test/install">Install</a></div><a class="bv-docs-link" href="${prefix}/docs/">${english ? 'Documentation' : '使用文档'}</a><div class="bv-hero-orbit">Hello 你好<i class="bv-orbit-page"></i><i class="bv-orbit-document"></i><i class="bv-orbit-grammar"></i></div></section>
+    return `<div class="bv-site"><header class="bv-home-header"><div class="bv-home-brand"><img src="/brand-icon.webp" width="96" height="96">TransLITEration</div></header>
+        <section class="bv-hero"><h1 class="bv-hero-slogan">${slogan}</h1><div class="bv-hero-intro"><span>${english ? 'TransLITEration is an open-source browser extension for bilingual reading.' : 'TransLITEration 是一款开源的网页双语翻译扩展。'}</span></div><div class="bv-install-actions"><a class="bv-primary" href="https://example.test/install">Install</a></div><a class="bv-docs-link" href="${prefix}/docs/">${english ? 'Documentation' : '使用文档'}</a><div class="bv-hero-orbit">Hello 你好<i class="bv-orbit-page"></i><i class="bv-orbit-document"></i><i class="bv-orbit-grammar"></i></div></section>
         <section class="bv-translation-section"><h2>${english ? 'Bilingual' : '双语翻译'}</h2><div class="bv-feature-row"><div data-demo="brand-reader" data-playing="true">${workflow}<div class="fd-sentence-card"></div><div class="fd-structure-card"></div><div class="fd-word-card"></div></div></div></section>
         ${['document', 'image', 'video', 'selection'].map(kind => `<div class="bv-feature-row"><div data-visual="${kind}" data-playing="true">${workflow}</div></div>`).join('')}
         <div class="bv-video-platforms">YouTube X Google Meet Teams Zoom</div><div class="bv-browser-options"><a>1</a><a>2</a><a>3</a></div>
@@ -106,7 +106,7 @@ function docsFixture(extra = '') {
     write(root, 'src/core/i18n/messages/brand-taglines.json', JSON.stringify(taglines));
     for (const prefix of ['', 'en/']) {
         write(root, `${dist}/${prefix}index.html`, page(`${prefix}index.html`, home(prefix ? '/en' : '') + extra));
-        write(root, `${dist}/${prefix}docs/index.html`, page(`${prefix}docs/index.html`, `<h1>Documentation</h1><div class="VPNavBarTitle"><div class="title"><strong>${prefix ? 'FluentRead' : '流畅阅读'}</strong></div></div><div class="fr-docs-start"><a href="/docs/">Start</a></div><div class="fr-docs-links">${'<a href="/docs/">Guide</a>'.repeat(20)}</div>`));
+        write(root, `${dist}/${prefix}docs/index.html`, page(`${prefix}docs/index.html`, `<h1>Documentation</h1><div class="VPNavBarTitle"><div class="title"><strong>TransLITEration</strong></div></div><div class="fr-docs-start"><a href="/docs/">Start</a></div><div class="fr-docs-links">${'<a href="/docs/">Guide</a>'.repeat(20)}</div>`));
         write(root, `${dist}/${prefix}config/translation-engines.html`, page(`${prefix}config/translation-engines.html`, '<h1>Engines</h1><div class="vp-doc">{{apiKey}}</div>'));
         write(root, `${dist}/${prefix}guide/input-translation.html`, page(`${prefix}guide/input-translation.html`, '<h1>Input</h1><div class="vp-doc">{{origin}} {{to}}</div>'));
         write(root, `docs/${prefix}guide/input-translation.md`, 'Fixture');

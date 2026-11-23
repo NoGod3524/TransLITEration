@@ -11,8 +11,8 @@ const taglines = JSON.parse(read('src/core/i18n/messages/brand-taglines.json'));
 const descriptions = JSON.parse(read('src/core/i18n/messages/product-descriptions.json'));
 
 assert.equal(Object.keys(taglines).length, 7, 'Seven interface languages need brand copy');
-assert.equal(taglines['en-US'], 'Closer languages. A bigger world.');
-assert.equal(taglines['zh-CN'], '让语言更近，让世界更大。');
+assert.equal(taglines['en-US'], 'Fast, lightweight bilingual web translation.');
+assert.equal(taglines['zh-CN'], '轻量、快速的网页双语翻译。');
 assert.deepEqual(Object.keys(descriptions).sort(), Object.keys(taglines).sort(), 'Product descriptions cover the same seven languages');
 assert.equal(JSON.parse(read('package.json')).description, descriptions['en-US'], 'Package product description');
 for (const [language, tagline] of Object.entries(taglines)) {

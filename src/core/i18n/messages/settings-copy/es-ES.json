@@ -52,7 +52,7 @@
     "learning.collection.exportFailed": "No se pudieron exportar los elementos guardados",
     "learning.collection.largeImport": "Este archivo es grande y puede tardar en leerse. ¿Continuar con la importación?",
     "learning.collection.continueImport": "Continuar importación",
-    "learning.collection.fileReadFailed": "No se pudo leer el archivo. Elige un archivo JSON de elementos guardados exportado por EXTrans.",
+    "learning.collection.fileReadFailed": "No se pudo leer el archivo. Elige un archivo JSON de elementos guardados exportado por TransLITEration.",
     "learning.collection.importFailed": "No se pudieron importar los elementos guardados",
     "learning.collection.studySteps": "Escuchar · Leer la traducción · Añadir una explicación",
     "learning.collection.understand": "Comprender esta oración",

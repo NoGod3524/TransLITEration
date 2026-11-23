@@ -1,6 +1,8 @@
-# EXTrans
+# TransLITEration
 
-一款用于 Microsoft Edge 的开源网页双语翻译扩展。原文和译文上下对照，向下滚动会补译新段落，按 **Alt + T** 可恢复原文。带字幕轨的 YouTube 视频也能显示双语字幕。[English](../README.md)
+**轻量、快速的网页双语翻译。**
+
+在 Edge 中对照阅读原文和译文。屏幕内的段落优先翻译，向下滚动时继续补译。离线语言包按需下载，也可以直接接入自己的 API。按 **Alt + T** 恢复原文。[English](../README.md)
 
 ## 构建并安装到 Edge
 
@@ -11,17 +13,21 @@ corepack pnpm install --frozen-lockfile --ignore-scripts
 corepack pnpm zip:edge
 ```
 
-打开 `edge://extensions`，开启「开发人员模式」，选择「加载解压缩的扩展」，再选 `.output/edge-mv3` 文件夹。扩展列表中显示的名称是 **EXTrans**。
+打开 `edge://extensions`，开启「开发人员模式」，选择「加载解压缩的扩展」，再选 `.output/edge-mv3` 文件夹。扩展列表中显示的名称是 **TransLITEration**。
 
 ## 翻译方式
 
 - **本地翻译**　从扩展弹窗下载一次中英离线语言包（239 MB），之后中英文文本可以断网翻译。设置里也可以选择自己运行的 Ollama。
-- **自带 API**　在 OpenAI 兼容服务设置中填写服务地址、自己的密钥和模型，再将其选为翻译服务。待译文本发给所选服务，费用按该服务的账号计费。EXTrans 没有内购。
+- **自带 API**　在 OpenAI 兼容服务设置中填写服务地址、自己的密钥和模型，再将其选为翻译服务。待译文本发给所选服务，费用按该服务的账号计费。TransLITEration 没有内购。
 - **视频字幕**　在有字幕轨的 YouTube 视频中打开扩展的视频控制，选择双语字幕。切到全屏也能看两行。大幅快进后，本地模型处理新句子时，中文可能稍晚于原文出现。[字幕设置](../docs/guide/video-subtitles.md)
+
+## Edge 体积与离线速度
+
+Edge 下载包 20.98 MB，解压后 68.58 MB。用 Intel Core Ultra 7 256V、Edge 158.0.4370.33 和已下载的中英语言包测试，断网并关闭译文缓存。重启浏览器后，第一条英文短句从按下 **Alt + T** 到显示中文用了 5.38 秒，随后八条不同短句的中位数为 5.45 秒，范围为 2.30–10.41 秒。[查看原句、译文和逐句耗时](../docs/development/benchmarks/edge-offline-translation.json)
 
 ## 来源与许可
 
-EXTrans 基于 [FluentRead 0.0.42](https://github.com/FluentRead/FluentRead/tree/6c7754a016890c3be13e583026ef47d69c95c836) 独立维护。2026-11-23 整理的改动包括默认启用本地翻译、在弹窗中提供本地与 API 设置入口、把网页译文改为常规字重，以及修复本地翻译时链接、术语和行内格式可能损坏的问题。网页翻译和视频字幕引擎来自 FluentRead。
+TransLITEration 基于 [FluentRead 0.0.42](https://github.com/FluentRead/FluentRead/tree/6c7754a016890c3be13e583026ef47d69c95c836) 独立维护。2026-11-23 整理的改动包括默认启用本地翻译、在弹窗中提供本地与 API 设置入口、把网页译文改为常规字重，以及修复本地翻译时链接、术语和行内格式可能损坏的问题。网页翻译和视频字幕引擎来自 FluentRead。
 
 源码按 [GNU GPL v3](../LICENSE) 分发，原贡献者保留相应著作权。Edge 安装包中附有完整许可和[分支修改声明](../NOTICE)。第三方组件和字体沿用各自的许可，详见[第三方声明](../public/third-party-notices/)和[字体署名](../assets/interface-fonts/NOTICE.md)。语言包单独下载。
 

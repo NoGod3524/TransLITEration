@@ -68,8 +68,8 @@ const faqs = [
   [
     t('免费开源', 'Free and open source'),
     t(
-      '流畅阅读是一款免费的开源插件，安装后即可使用，无需注册流畅阅读账户。内置免费翻译服务可直接使用；连接其他服务时，账户、费用与额度以相应服务商的要求为准。',
-      'FluentRead is free and open source, and you do not need a FluentRead account. Built-in free translation services are ready to use; other providers may require an account and apply their own fees and usage limits.'
+      'TransLITEration 免费开源，无内购。离线翻译在设备上运行；自带 API 的用量由服务商计费。',
+      'TransLITEration is free and open source, with no in-app purchases. Offline translation runs on your device. Your provider bills for any API usage.'
     ),
     '/config/translation-engines',
     t('选择翻译服务', 'Choose a provider'),
@@ -77,8 +77,8 @@ const faqs = [
   [
     t('浏览器兼容性', 'Browser compatibility'),
     t(
-      'Chrome、Edge、Firefox 可从官方商店安装。脚本版与手机浏览器的能力和入口有所不同，安装指南中有具体说明。',
-      'Install from the Chrome, Edge, or Firefox store. The installation guide explains userscript and mobile availability.'
+      '在 Edge 中解压开发版，再从扩展管理页加载文件夹。',
+      'Unzip the development build and load its folder from the Edge extensions page.'
     ),
     '/guide/getting-started',
     t('查看安装指南', 'Installation guide'),
@@ -116,49 +116,18 @@ const faqs = [
           alt=""
         />
         <h1 id="fr-title" class="bv-hero-slogan product-tagline" :lang="en ? 'en' : 'zh-CN'">
-          <span class="bv-slogan-line"
-            ><span>{{ t('让语言更近', 'Closer languages') }}</span
-            ><span class="bv-slogan-punctuation">{{ t('，', '. ') }}</span></span
-          >
-          <span class="bv-slogan-line"
-            ><span>{{ t('让世界更大', 'A bigger world') }}</span
-            ><span class="bv-slogan-punctuation">{{ t('。', '.') }}</span></span
-          >
+          {{ en ? brandTaglines['en-US'] : brandTaglines['zh-CN'] }}
         </h1>
         <p class="bv-hero-intro">
-          <span
-            ><span class="bv-hero-name">{{ t('流畅阅读', 'FluentRead') }}</span
-            >{{
-              t(
-                '，一款开源的浏览器双语翻译插件',
-                ' is an open-source browser extension for bilingual translation.'
-              )
-            }}</span
-          >
-          <span v-if="!en" class="bv-hero-capabilities"
-            ><span
-              v-for="(capability, index) in [
-                '双语翻译',
-                '划词翻译',
-                '文档翻译',
-                '图片/漫画翻译',
-                '视频翻译',
-              ]"
-              :key="capability"
-              >{{ index === 0 ? '支持' : '' }}{{ capability }}{{ index === 4 ? '。' : '、' }}</span
-            ></span
-          >
-          <span v-else
-            >Translate webpages, selected text, documents, images and comics, and video
-            captions.</span
-          >
+          <span><span class="bv-hero-name">TransLITEration</span>{{ t(' 是一款开源的网页双语翻译扩展。', ' is an open-source browser extension for bilingual reading.') }}</span>
+          <span>{{ t('先翻译屏幕里的段落，往下滚动时继续补译。可选离线模型，也可接入自己的 API。', 'Read the paragraphs on screen first. More are translated as you scroll. Choose an offline model or connect your own API.') }}</span>
         </p>
         <BrowserInstall :en="en" show-docs />
       </div>
     </section>
     <section class="bv-section bv-promo" aria-labelledby="bv-promo-title">
       <span class="bv-section-number">{{ t('56 秒介绍', 'A 56-SECOND TOUR') }}</span>
-      <h2 id="bv-promo-title">{{ t('先看一遍，再往下读', 'Watch first, then read on') }}</h2>
+      <h2 id="bv-promo-title">{{ t('FluentRead 上游功能演示', 'Watch the upstream FluentRead demo') }}</h2>
       <PromoVideo :en="en" />
       <p class="bv-promo-more">
         {{ t('想了解更多，可以', 'For more details,') }}
@@ -211,11 +180,11 @@ const faqs = [
     <section id="sponsors" class="bv-section bv-sponsors" aria-labelledby="bv-sponsors-title">
       <div>
         <span class="bv-section-number">{{ t('企业与项目赞助', 'SPONSOR FLUENTREAD') }}</span>
-        <h2 id="bv-sponsors-title">{{ t('支持开源，与流畅阅读同行', 'Support open source with FluentRead') }}</h2>
+        <h2 id="bv-sponsors-title">{{ t('上游项目 FluentRead 的赞助者', 'Sponsors of upstream FluentRead') }}</h2>
         <p>{{
           t(
-            '项目目前主要由个人支持，每月投入数百美元用于项目维护。我们相信，流畅阅读能为世界带来更多美好。',
-            'The project is currently funded mainly out of pocket, with a few hundred US dollars spent each month on maintenance. We believe FluentRead can make the world a little better.'
+            'TransLITEration 基于 FluentRead 开发。以下是上游项目列出的支持者。',
+            'TransLITEration builds on FluentRead. The upstream project recognizes the following supporters.'
           )
         }}</p>
       </div>
@@ -269,12 +238,12 @@ const faqs = [
           height="32"
           alt=""
           loading="lazy"
-        /><strong>{{ t('流畅阅读', 'FluentRead') }}</strong>
+        /><strong>TransLITEration</strong>
       </div>
       <div>
         <a :href="link('/docs/')">{{ t('使用指南', 'User guide') }}</a
         ><a :href="link('/guide/privacy')">{{ t('隐私政策', 'Privacy policy') }}</a
-        ><a href="https://github.com/FluentRead/FluentRead">GitHub</a
+        ><a href="https://github.com/FluentRead/FluentRead">FluentRead (GitHub)</a
         ><a :href="link('/guide/support')">{{
           t('支持项目', 'Support the project')
         }}</a>

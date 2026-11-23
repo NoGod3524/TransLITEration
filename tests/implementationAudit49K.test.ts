@@ -638,7 +638,7 @@ describe('audit49K complete product-site CLI ownership', () => {
             readFileSync: (file: string) => {
                 if (file.endsWith('asset-manifest.json')) return '{"entries":[]}';
                 if (file.endsWith('.md')) return '';
-                const english = file.includes('/en/'), slogan = english ? 'Closer languages. A bigger world.' : '让语言更近，让世界更大。';
+                const english = file.includes('/en/'), slogan = english ? 'Fast, lightweight bilingual web translation.' : '轻量、快速的网页双语翻译。';
                 return `<!doctype html><html><head><title>FluentRead</title></head><body><h1>${slogan}</h1><div class="product-tagline">${slogan}</div><div class="fr-control-notes"><a href="${english ? '/en' : ''}/guide/privacy"></a></div><div class="vp-doc">drive.appdata Data category Storage location 数据类别 保存位置</div></body></html>`;
             }, writeFileSync: vi.fn(),
         };

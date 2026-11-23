@@ -1289,7 +1289,7 @@ it('localizes word-class labels and learning explanations from the shared regist
     }
 });
 
-it('EXTrans 首启、七语品牌与正式目录一致，保留上游署名和外部服务路径', () => {
+it('TransLITEration 首启、七语品牌与正式目录一致，保留上游署名和外部服务路径', () => {
     const localizedKeys = [
         'settings.backup.restoreHint', 'options.userscriptUnavailableDescription',
         'language.settingsDescription', 'language.onboardingWelcomeTitle', 'language.onboardingDescription',
@@ -1299,21 +1299,21 @@ it('EXTrans 首启、七语品牌与正式目录一致，保留上游署名和�
         'shareCard.showBrand', 'learning.collection.fileReadFailed',
     ];
     for (const key of localizedKeys) {
-        expect(translate(key, 'zh-CN'), key).toContain('EXTrans');
+        expect(translate(key, 'zh-CN'), key).toContain('TransLITEration');
         expect(translate(key, 'zh-CN'), key).not.toContain('FluentRead');
     }
     for (const key of ['glossary.builtin.source', 'options.aboutThanks', 'popup.donationTitle', 'settings.cloud.privacyWebDavStorage']) {
         expect(translate(key, 'zh-CN'), key).toContain('流畅阅读');
     }
-    expect(translate('options.userscriptUnavailableDescription', 'zh-CN')).toBe('此功能需要浏览器扩展的运行环境。请安装 EXTrans 浏览器扩展后使用。');
-    expect(translate('metadata.optionsTitle', 'zh-CN')).toBe('EXTrans · 设置');
-    expect(translate('metadata.popupTitle', 'zh-CN')).toBe('EXTrans');
-    expect(translate('metadata.documentTitle', 'zh-CN')).toBe('EXTrans · 文档翻译');
+    expect(translate('options.userscriptUnavailableDescription', 'zh-CN')).toBe('此功能需要浏览器扩展的运行环境。请安装 TransLITEration 浏览器扩展后使用。');
+    expect(translate('metadata.optionsTitle', 'zh-CN')).toBe('TransLITEration · 设置');
+    expect(translate('metadata.popupTitle', 'zh-CN')).toBe('TransLITEration');
+    expect(translate('metadata.documentTitle', 'zh-CN')).toBe('TransLITEration · 文档翻译');
     expect(translate('settings.cloud.deleteManualDrive', 'zh-CN')).toBe('请前往 Google Drive 设置 → 管理应用 → FluentRead，清理该应用的数据。');
     expect(translate('settings.cloud.deleteManualWebDav', 'zh-CN')).toBe('请在 WebDAV 服务商页面手动删除 FluentRead/fluentread-config.encrypted.json，保留目录内其他文件。');
     for (const {value} of UI_LANGUAGE_OPTIONS) {
         expect(onboardingMessages.productName, value).toBe(translate('common.brand', value));
-        expect(translate('common.brand', value)).toBe('EXTrans');
+        expect(translate('common.brand', value)).toBe('TransLITEration');
         expect(translateLegacyText(translate('video.panelAriaLabel', 'zh-CN'), value), value).toBe(translate('video.panelAriaLabel', value));
     }
     expect(translateLegacyText('用户输入 FluentRead', 'zh-CN')).toBe('用户输入 FluentRead');

@@ -52,7 +52,7 @@
     "learning.collection.exportFailed": "Не удалось экспортировать сохранённое",
     "learning.collection.largeImport": "Файл большой, чтение может занять время. Продолжить импорт?",
     "learning.collection.continueImport": "Продолжить импорт",
-    "learning.collection.fileReadFailed": "Не удалось прочитать файл. Выберите JSON-файл сохранённого, экспортированный из EXTrans.",
+    "learning.collection.fileReadFailed": "Не удалось прочитать файл. Выберите JSON-файл сохранённого, экспортированный из TransLITEration.",
     "learning.collection.importFailed": "Не удалось импортировать сохранённое",
     "learning.collection.studySteps": "Слушайте · Читайте перевод · Добавляйте объяснение",
     "learning.collection.understand": "Понять это предложение",

@@ -1,0 +1,67 @@
+{
+  "date": "2026-11-23",
+  "build": "TransLITEration 0.0.42",
+  "model": "fluentread/opus-zh-en",
+  "modelState": "ready",
+  "sourceLanguage": "en",
+  "targetLanguage": "zh-CN",
+  "cache": false,
+  "method": "Edge keyboard Alt+T to the next animation frame with visible Chinese in the paragraph. One unique short English sentence per reading; no translation cache; browser offline. First reading after a restart with the pack already installed.",
+  "diagnostics": [],
+  "readings": [
+    {
+      "source": "The library opens every morning and lends books to local readers.",
+      "elapsedMs": 5379,
+      "translated": "图书馆每天上午开放,向当地读者借书。"
+    },
+    {
+      "source": "A blue bus crossed the old bridge before the rain started.",
+      "elapsedMs": 2382,
+      "translated": "雨还没下雨,一辆蓝色巴士就越过了老桥"
+    },
+    {
+      "source": "The farmer sells fresh vegetables at the market every Sunday.",
+      "elapsedMs": 4169,
+      "translated": "农民们每周日都在市场销售新鲜蔬菜。"
+    },
+    {
+      "source": "Our train arrived at the station just before the sun went down.",
+      "elapsedMs": 6779,
+      "translated": "我们的火车在太阳落山前到达车站"
+    },
+    {
+      "source": "The small museum opens its doors to visitors after breakfast.",
+      "elapsedMs": 10413,
+      "translated": "小博物馆在早餐后向游客敞开大门。"
+    },
+    {
+      "source": "A red bicycle was leaning against the wall beside the garden.",
+      "elapsedMs": 2298,
+      "translated": "一辆红色自行车靠在花园旁边的墙上"
+    },
+    {
+      "source": "We watched the children play by the lake on a sunny afternoon.",
+      "elapsedMs": 4130,
+      "translated": "我们在一个阳光明媚的下午 看着孩子们在湖边玩耍"
+    },
+    {
+      "source": "Please leave your books on the table near the open window.",
+      "elapsedMs": 6730,
+      "translated": "请把书放在桌子上 窗子开着"
+    },
+    {
+      "source": "The workers finished repairing the road before the first snow fell.",
+      "elapsedMs": 10366,
+      "translated": "工人在第一次雪落之前修完公路。"
+    }
+  ],
+  "edge": "158.0.4370.33",
+  "cpu": "Intel(R) Core(TM) Ultra 7 256V",
+  "platform": "win32 10.0.26200",
+  "firstAfterRestartMs": 5379,
+  "warmMedianMs": 5449.5,
+  "warmRangeMs": [
+    2298,
+    10413
+  ]
+}

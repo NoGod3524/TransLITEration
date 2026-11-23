@@ -1,26 +1,26 @@
-# 流畅阅读品牌宣传语
+# TransLITEration 品牌文案
 
-**Closer languages. A bigger world.**
+**Fast, lightweight bilingual web translation.**
 
-**让语言更近，让世界更大。**
+**轻量、快速的网页双语翻译。**
 
 ## 多语言文案
 
 | 语言 | 宣传语 |
 | --- | --- |
-| 简体中文 | 让语言更近，让世界更大。 |
-| English | Closer languages. A bigger world. |
-| 日本語 | 言葉をもっと身近に。世界をもっと広く。 |
-| 한국어 | 언어는 더 가깝게. 세상은 더 넓게. |
-| Français | Des langues plus proches. Un monde plus grand. |
-| Русский | Языки ближе. Мир больше. |
-| Español | Idiomas más cercanos. Un mundo más grande. |
+| 简体中文 | 轻量、快速的网页双语翻译。 |
+| English | Fast, lightweight bilingual web translation. |
+| 日本語 | 軽快で高速なウェブページの対訳表示。 |
+| 한국어 | 가볍고 빠른 웹페이지 이중 언어 번역. |
+| Français | Une traduction bilingue du Web, légère et rapide. |
+| Русский | Лёгкий и быстрый двуязычный перевод веб-страниц. |
+| Español | Traducción web bilingüe, ligera y rápida. |
 
 ## 展示约定
 
 宣传语用于 README 首屏、官网首页与页脚、设置侧栏、关于页、首次欢迎页、商店介绍、宣传图片和社区文案。界面中的宣传语跟随界面语言；首次欢迎页和中英文 README 同时展示中英文，便于尚未选择语言的用户理解。
 
-保留原有标点，可以在两句话之间换行。宣传语附近保留“开源浏览器双语翻译插件”等具体产品介绍，让首次接触流畅阅读的用户了解用途。不要把功能说明中的“双语阅读”“双语翻译”机械替换成宣传语。
+品牌名统一拼作 TransLITEration，中间的 LITE 大写。宣传语附近保留“开源浏览器双语翻译插件”等具体产品介绍，让初次使用 TransLITEration 的读者了解用途。不要把功能说明中的“双语阅读”“双语翻译”机械替换成宣传语。
 
 ## 维护入口
 

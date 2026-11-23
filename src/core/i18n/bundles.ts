@@ -3,7 +3,7 @@
  *
  * 文件职责：静态汇总中文以外六种界面语言的完整资源包，作为构建期 JSON 生成、userscript 单文件产物与测试的唯一来源。
  * 主要内容：导出包含稳定资源、旧文案词典和按语言展开的旧文案模板的 UI_LANGUAGE_BUNDLES，
- * 以及按 language.ts 路径规则生成扩展运行时按需加载文件的 createUiLanguageBundleFiles、为 EXTrans 复用统一品牌名和七语产品说明生成浏览器 metadata 的 createExtensionMetadataLocaleFiles。
+ * 以及按 language.ts 路径规则生成扩展运行时按需加载文件的 createUiLanguageBundleFiles、为 TransLITEration 复用统一品牌名和七语产品说明生成浏览器 metadata 的 createExtensionMetadataLocaleFiles。
  * 模块边界：扩展的 content、background 和扩展页面不得直接 import 本文件，否则会把六种语言重新打进每个 bundle；
  * 它们通过 src/platform/i18n 按当前界面语言加载构建产物。本文件不访问浏览器 API，也不读写配置。
  */

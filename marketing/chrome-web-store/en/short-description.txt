@@ -1,1 +1,1 @@
-Read web pages in two languages, translate selected text, and choose from multiple translation services.
+Fast, lightweight bilingual pages. Translate visible paragraphs first and keep reading as you scroll, with the service you choose.

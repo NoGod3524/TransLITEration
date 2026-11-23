@@ -122,8 +122,9 @@ function asset(target, fileName, componentVersion, kind, bytes) {
     return {target, fileName, version: componentVersion, kind, signed: false, bytes};
 }
 
-async function collectTarget(root, target, productVersion, userscriptVersion, outDir) {
-    const prefix = `fluent-read-${productVersion}`;
+async function collectTarget(root, target, productVersion, userscriptVersion, outDir, browserName) {
+    const name = ['chrome', 'edge', 'firefox'].includes(target) ? browserName : 'fluent-read';
+    const prefix = `${name}-${productVersion}`;
     if (['chrome', 'edge', 'firefox', 'thunderbird'].includes(target)) {
         const extension = target === 'thunderbird' ? 'xpi' : 'zip';
         const fileName = `${prefix}-${target}.${extension}`;
@@ -216,9 +217,11 @@ export async function bundleRelease({root = repositoryRoot, targets = RELEASE_TA
     const packageJson = await jsonFile(join(root, 'package.json'));
     const productVersion = version(packageJson.version, 'Product version');
     const userscriptVersion = version(packageJson.userscriptVersion, 'userscriptVersion');
+    const browserName = packageJson.displayName ?? 'fluent-read';
+    assert.match(browserName, /^[A-Za-z0-9_-]+$/u);
     const assets = [];
     for (const target of targets) {
-        const collected = await collectTarget(root, target, productVersion, userscriptVersion, outDir);
+        const collected = await collectTarget(root, target, productVersion, userscriptVersion, outDir, browserName);
         await mkdir(outDir, {recursive: true});
         await mkdir(fragmentsDir, {recursive: true});
         const metadata = [];

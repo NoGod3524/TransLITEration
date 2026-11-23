@@ -15,10 +15,10 @@
     <!-- 专注阅读：隐藏工具栏与侧栏，只留下文档；指针移到顶部边缘或按 Esc 退出。 -->
     <button v-if="parsedDocument && focusMode" class="focus-exit" type="button" @click="setFocusMode(false)">{{ translateLegacy('退出专注阅读') }}<kbd>Esc</kbd></button>
     <header v-if="!parsedDocument && !restoring" class="document-header">
-      <div class="document-brand" aria-label="流畅阅读文档翻译">
+      <div class="document-brand" :aria-label="t('metadata.documentTitle')">
         <img src="/icon/128.png" alt="" />
         <span>
-          <strong>流畅阅读</strong>
+          <strong>{{ t('common.brand') }}</strong>
           <small>文档翻译</small>
         </span>
       </div>
@@ -452,8 +452,8 @@
     </dialog>
     <PdfSourceEditor v-if="sourceEditTarget && parsedDocument === sourceEditTarget.document" :document="sourceEditTarget.document" :page-number="sourceEditTarget.pageNumber" :block-index="sourceEditTarget.blockIndex" :disabled="queueBusy" @apply="applySourceEdit" @restore="restoreSourceEdit" @close="sourceEditTarget = null" />
     <footer v-if="!parsedDocument && !restoring" class="document-footer">
-      <span>让语言更近，让世界更大。</span>
-      <a href="https://github.com/Bistutu/FluentRead" target="_blank" rel="noreferrer">开源项目 ↗</a>
+      <span>{{ t('brand.tagline') }}</span>
+      <a href="https://github.com/FluentRead/FluentRead" target="_blank" rel="noreferrer">FluentRead ↗</a>
     </footer>
   </div>
 </template>

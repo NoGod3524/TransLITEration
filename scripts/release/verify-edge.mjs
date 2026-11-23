@@ -89,8 +89,9 @@ export async function verifyEdgeArchive(zipBytes, directory, expectedManifest) {
 }
 
 export async function verifyEdgeBuild({directory = path.join(root, '.output/edge-mv3'), archivePath} = {}) {
-  const {version} = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
-  const archive = archivePath ?? path.join(root, `.output/fluent-read-${version}-edge.zip`);
+  const {version, displayName} = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
+  assert.match(displayName, /^[A-Za-z0-9_-]+$/u);
+  const archive = archivePath ?? path.join(root, `.output/${displayName}-${version}-edge.zip`);
   const files = await listBuildFiles(directory);
   assert(files.includes('manifest.json') && files.includes('offscreen.html'), 'Edge 产物缺少清单或 offscreen 页面');
   for (const name of ['LICENSE', 'NOTICE']) {

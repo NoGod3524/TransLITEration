@@ -325,7 +325,7 @@ export default defineConfig({
     },
     manifest: createExtensionManifest,
     zip: {
-        name: 'fluent-read',
+        name: packageJson.displayName,
         // 发布包采用标准 DEFLATE 的最高压缩等级；仅增加打包时间，不改变解压后的资源或运行时。
         compressionLevel: 9,
         // WXT 0.21 将 includeSources 作为白名单。仅包含复现扩展和审核所需的

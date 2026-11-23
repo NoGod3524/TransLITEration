@@ -28,18 +28,18 @@ onBeforeUnmount(() => {
     <div class="bv-install-actions">
       <a
         class="bv-button bv-primary"
-        href="https://chromewebstore.google.com/detail/djnlaiohfaaifbibleebjggkghlmcpcj"
-        target="_blank"
+        :href="showDocs ? withBase((en ? '/en' : '') + '/guide/getting-started') : 'https://chromewebstore.google.com/detail/djnlaiohfaaifbibleebjggkghlmcpcj'"
+        :target="showDocs ? undefined : '_blank'"
         rel="noopener noreferrer"
       >
-        <BrowserGlyph browser="Chrome" />{{ en ? 'Add to Chrome' : '安装到 Chrome' }}
+        <BrowserGlyph :browser="showDocs ? 'Edge' : 'Chrome'" />{{ showDocs ? (en ? 'Install the Edge build' : '安装 Edge 开发版') : (en ? 'Add to Chrome' : '安装到 Chrome') }}
       </a>
       <details ref="menu" class="bv-browser-menu">
         <summary class="bv-button bv-secondary">
           <span class="bv-browser-pair"
             ><BrowserGlyph browser="Edge" /><BrowserGlyph browser="Firefox"
           /></span>
-          {{ en ? 'Other browsers' : '其他浏览器' }}
+          {{ showDocs ? (en ? 'FluentRead upstream' : '上游 FluentRead') : (en ? 'Other browsers' : '其他浏览器') }}
           <svg class="bv-menu-chevron" viewBox="0 0 16 16" aria-hidden="true">
             <path d="m4 6 4 4 4-4" />
           </svg>
@@ -73,7 +73,7 @@ onBeforeUnmount(() => {
       >
     </div>
     <div class="bv-install-fallbacks">
-      <span>{{ en ? 'Can’t open the Chrome Web Store?' : 'Chrome 商店打不开？' }}</span>
+      <span>{{ showDocs ? (en ? 'Upstream FluentRead downloads' : '上游 FluentRead 下载') : (en ? 'Can’t open the Chrome Web Store?' : 'Chrome 商店打不开？') }}</span>
       <div class="bv-install-fallback-links">
         <a
           href="https://www.crxsoso.com/webstore/detail/djnlaiohfaaifbibleebjggkghlmcpcj"

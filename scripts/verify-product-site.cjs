@@ -64,14 +64,14 @@ const contrast = (foreground, background) => {
 ;(async () => {
   for (const prefix of ['', '/en']) {
     const { document } = parseHTML(fs.readFileSync(resolveFile(prefix + '/'), 'utf8'))
-    assert.equal(document.title, 'FluentRead')
+    assert.equal(document.title, 'TransLITEration')
     assert.equal(
       document.querySelector('h1').textContent.trim(),
-      prefix ? 'Closer languages. A bigger world.' : '让语言更近，让世界更大。'
+      prefix ? 'Fast, lightweight bilingual web translation.' : '轻量、快速的网页双语翻译。'
     )
     assert.equal(
       document.querySelector('.product-tagline').textContent.trim(),
-      prefix ? 'Closer languages. A bigger world.' : '让语言更近，让世界更大。'
+      prefix ? 'Fast, lightweight bilingual web translation.' : '轻量、快速的网页双语翻译。'
     )
     assert(document.querySelector(`.fr-control-notes a[href="${prefix}/guide/privacy"]`))
     assert(!document.querySelector('input[type="password"]'))
@@ -83,12 +83,12 @@ const contrast = (foreground, background) => {
     assert(policy.includes(prefix ? 'Storage location' : '保存位置'))
   }
   assert(
-    !fs.readFileSync(path.join(root, 'README.md'), 'utf8').includes('让语言更近，让世界更大。')
+    !fs.readFileSync(path.join(root, 'README.md'), 'utf8').includes('轻量、快速的网页双语翻译。')
   )
   assert(
     !fs
       .readFileSync(path.join(root, 'misc/README_ZH.md'), 'utf8')
-      .includes('Closer languages. A bigger world.')
+      .includes('Fast, lightweight bilingual web translation.')
   )
   report.cases.push(
     'Public server-rendered app identity, single-language slogans, policy links and data disclosures'
@@ -275,7 +275,7 @@ const contrast = (foreground, background) => {
       )
       assert.equal(
         await page.locator('h1').innerText(),
-        locale === 'zh-CN' ? '让语言更近，让世界更大。' : 'Closer languages. A bigger world.'
+        locale === 'zh-CN' ? '轻量、快速的网页双语翻译。' : 'Fast, lightweight bilingual web translation.'
       )
       for (const img of await page.locator('.fr-install-shot img').all()) {
         await img.scrollIntoViewIfNeeded()
@@ -478,7 +478,7 @@ const contrast = (foreground, background) => {
     await p.goto(base + '/')
     await p.waitForLoadState('networkidle')
     assert.equal(new URL(p.url()).pathname, '/')
-    assert.equal(await p.locator('.product-tagline').innerText(), '让语言更近，让世界更大。')
+    assert.equal(await p.locator('.product-tagline').innerText(), '轻量、快速的网页双语翻译。')
     await legacyPreference.close()
     report.cases.push(
       'An English browser and a legacy English preference cannot redirect the submitted homepage'

@@ -1,35 +1,11 @@
-# Product descriptions
+# TransLITEration – Bilingual Web Translation
 
-## Brand tagline
+Fast, lightweight bilingual web translation.
 
-Closer languages. A bigger world.
+Read a webpage in two languages while you scroll. TransLITEration prioritizes the paragraphs on screen, keeps the original available, and lets you restore it with Alt + T.
 
-让语言更近，让世界更大。
+Download a local language pack once to translate supported languages on your device, or use your own API endpoint, key and model. Provider charges are billed by your provider. TransLITEration has no in-app purchases.
 
-## One-line description
+On YouTube, videos with a caption track can show the original and translated captions together, including in fullscreen.
 
-FluentRead is an open-source browser extension for bilingual translation.
-
-## Short introduction
-
-FluentRead supports bilingual webpages, selection translation, AI reading assistance, and image, document, and video subtitle translation. Its AI reading card provides contextual explanations, sentence analysis, usage examples, and follow-up questions. The learning center provides word and sentence collections, study, and review.
-
-The project is released under GPL-3.0, with source code on GitHub. It supports multiple translation providers, AI models, and local Ollama, with configurable glossaries, shortcuts, translation styles, and menu layout.
-
-## Community introduction
-
-FluentRead is an open-source browser extension under GPL-3.0, with the following features:
-
-- Bilingual webpages, hover translation, and selection translation.
-- An AI reading card for contextual explanations and follow-up questions.
-- Word and sentence collections that retain the original context for study and review.
-- Image and area text recognition, bilingual document reading and editing, and YouTube and X bilingual subtitles.
-- Multiple translation services, AI models, and local Ollama, with glossaries, styles, shortcuts, and menu layout settings.
-
-AI explanations require a configured AI service and model. See the user guide for feature availability, setup, and data handling.
-
-Website: https://read.thinkstu.com/en/
-
-Source: https://github.com/FluentRead/FluentRead
-
-User guide: https://read.thinkstu.com/en/guide/
+TransLITEration is an independent fork of FluentRead and is distributed under the GNU GPL v3.

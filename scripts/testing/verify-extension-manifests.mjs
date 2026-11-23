@@ -149,10 +149,10 @@ export async function verifyChromeArchive(zipBytes, localManifest, localDirector
     }
 }
 
-export function verifyChromeArchiveNames(outputFiles, version) {
-    const archive = `fluent-read-${version}-chrome.zip`;
+export function verifyChromeArchiveNames(outputFiles, version, name = 'fluent-read') {
+    const archive = `${name}-${version}-chrome.zip`;
     assert(outputFiles.includes(archive), `Chrome 发布压缩包缺失：${archive}`);
-    assert(!outputFiles.includes(`fluent-read-${version}-chrome-store.zip`),
+    assert(!outputFiles.includes(`${name}-${version}-chrome-store.zip`),
         'Chrome 当前版本不得残留旧的 -chrome-store.zip，请重新运行 pnpm zip');
     return archive;
 }
@@ -284,6 +284,8 @@ export function verifyTranslationSidepanelManifest(manifest, files, browser) {
 
 async function main() {
     const args = process.argv.slice(2);
+    const {displayName} = JSON.parse(await readFile(path.join(PROJECT_ROOT, 'package.json'), 'utf8'));
+    assert.match(displayName, /^[A-Za-z0-9_-]+$/u);
     const chromeDir = path.resolve(PROJECT_ROOT, optionValue(args, '--chrome-dir', '.output/chrome-mv3'));
     const firefoxDir = path.resolve(PROJECT_ROOT, optionValue(args, '--firefox-dir', '.output/firefox-mv2'));
     const outputDir = path.resolve(PROJECT_ROOT, optionValue(args, '--output-dir', '.output'));
@@ -363,7 +365,7 @@ async function main() {
 
     let chromeArchive = null;
     if (requireChromeArchive) {
-        chromeArchive = verifyChromeArchiveNames(await readdir(outputDir), chromeManifest.version);
+        chromeArchive = verifyChromeArchiveNames(await readdir(outputDir), chromeManifest.version, displayName);
         await verifyChromeArchive(await readFile(path.join(outputDir, chromeArchive)), chromeManifest, chromeDir);
     }
 
@@ -372,8 +374,8 @@ async function main() {
     if (requireFirefoxArchives) {
         const outputFiles = await readdir(outputDir);
         firefoxArchives = [
-            `fluent-read-${firefoxManifest.version}-firefox.zip`,
-            `fluent-read-${firefoxManifest.version}-sources.zip`,
+            `${displayName}-${firefoxManifest.version}-firefox.zip`,
+            `${displayName}-${firefoxManifest.version}-sources.zip`,
         ];
         firefoxArchives.forEach((archive) => {
             assert(outputFiles.includes(archive), `Firefox 发布压缩包名称无效或缺失：${archive}`);

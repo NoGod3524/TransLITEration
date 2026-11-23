@@ -52,7 +52,7 @@
     "learning.collection.exportFailed": "저장 항목을 내보내지 못했습니다",
     "learning.collection.largeImport": "이 저장 항목 파일은 커서 읽는 데 시간이 걸릴 수 있습니다. 계속 가져올까요?",
     "learning.collection.continueImport": "계속 가져오기",
-    "learning.collection.fileReadFailed": "파일을 읽지 못했습니다. EXTrans에서 내보낸 저장 항목 JSON 파일을 선택하세요.",
+    "learning.collection.fileReadFailed": "파일을 읽지 못했습니다. TransLITEration에서 내보낸 저장 항목 JSON 파일을 선택하세요.",
     "learning.collection.importFailed": "저장 항목을 가져오지 못했습니다",
     "learning.collection.studySteps": "원문 듣기 · 번역문 읽기 · 설명 남기기",
     "learning.collection.understand": "이 문장 이해하기",

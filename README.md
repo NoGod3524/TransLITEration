@@ -1,6 +1,8 @@
-# EXTrans
+# TransLITEration
 
-Bilingual webpage translation for Microsoft Edge. Read the original and translation together, translate new paragraphs as you scroll, and switch back with **Alt + T**. You can also show two subtitle lines on YouTube videos that have a caption track. [简体中文](./misc/README_ZH.md)
+**Fast, lightweight bilingual web translation.**
+
+Read the original and translation together in Microsoft Edge. The extension prioritizes paragraphs in view and translates more as you scroll. Language packs download on demand, or you can connect your own API. Press **Alt + T** to return to the original. [简体中文](./misc/README_ZH.md)
 
 ## Build and load in Edge
 
@@ -11,17 +13,21 @@ corepack pnpm install --frozen-lockfile --ignore-scripts
 corepack pnpm zip:edge
 ```
 
-Open `edge://extensions`, turn on **Developer mode**, choose **Load unpacked**, and select `.output/edge-mv3`. The extension is listed as **EXTrans**.
+Open `edge://extensions`, turn on **Developer mode**, choose **Load unpacked**, and select `.output/edge-mv3`. The extension is listed as **TransLITEration**.
 
 ## Translation options
 
 - **On your device.** Open the extension and download the Chinese–English language pack (239 MB) once. After the download, supported text translates offline. You can also select a running Ollama service in settings.
-- **With your own API.** Open the OpenAI-compatible provider settings, enter your service address, key and model, then select that provider. It receives the text you translate and bills according to your account. EXTrans has no in-app purchases.
+- **With your own API.** Open the OpenAI-compatible provider settings, enter your service address, key and model, then select that provider. It receives the text you translate and bills according to your account. TransLITEration has no in-app purchases.
 - **YouTube.** Open a captioned video, choose bilingual subtitles in the extension's video controls, and keep playing or enter fullscreen. The Chinese line can briefly follow the original after a large seek while the local model translates. [Video controls](./docs/guide/video-subtitles.md)
+
+## Edge size and offline speed
+
+The Edge download is 20.98 MB (68.58 MB unpacked). On an Intel Core Ultra 7 256V, using the optional Chinese–English pack with Edge 158.0.4370.33 offline and the translation cache disabled, the first short English sentence appeared in Chinese 5.38 s after pressing **Alt + T** following a browser restart. The next eight different sentences had a median of 5.45 s and a range of 2.30–10.41 s. [Sentences, translations and individual timings](./docs/development/benchmarks/edge-offline-translation.json)
 
 ## Source and license
 
-EXTrans is an independently maintained fork of [FluentRead 0.0.42](https://github.com/FluentRead/FluentRead/tree/6c7754a016890c3be13e583026ef47d69c95c836). The changes prepared on 2026-11-23 make local translation the default, expose local and API settings in the popup, use regular-weight webpage translations, and preserve links, glossary entries and inline formatting during local translation. The webpage and video subtitle engines originate in FluentRead.
+TransLITEration is an independently maintained fork of [FluentRead 0.0.42](https://github.com/FluentRead/FluentRead/tree/6c7754a016890c3be13e583026ef47d69c95c836). The changes prepared on 2026-11-23 make local translation the default, expose local and API settings in the popup, use regular-weight webpage translations, and preserve links, glossary entries and inline formatting during local translation. The webpage and video subtitle engines originate in FluentRead.
 
 The source is distributed under the [GNU GPL v3](./LICENSE). The Edge download includes the license and [fork notice](./NOTICE). The original contributors retain their copyrights. Third-party components retain the terms listed in the [notices](./public/third-party-notices/) and [font credits](./assets/interface-fonts/NOTICE.md). Language packs download separately.
 

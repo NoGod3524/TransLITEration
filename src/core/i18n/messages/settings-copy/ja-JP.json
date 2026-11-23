@@ -52,7 +52,7 @@
     "learning.collection.exportFailed": "保存した項目をエクスポートできませんでした",
     "learning.collection.largeImport": "このファイルは大きいため、読み込みに時間がかかる場合があります。インポートを続けますか？",
     "learning.collection.continueImport": "インポートを続ける",
-    "learning.collection.fileReadFailed": "ファイルを読み込めませんでした。EXTrans から書き出した保存項目の JSON ファイルを選択してください。",
+    "learning.collection.fileReadFailed": "ファイルを読み込めませんでした。TransLITEration から書き出した保存項目の JSON ファイルを選択してください。",
     "learning.collection.importFailed": "保存した項目をインポートできませんでした",
     "learning.collection.studySteps": "原文を聞く · 訳文を読む · 解説を残す",
     "learning.collection.understand": "この文を理解する",

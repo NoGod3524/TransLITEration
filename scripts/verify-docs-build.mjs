@@ -11,6 +11,7 @@ const brandTaglines = JSON.parse(
   fs.readFileSync(path.join(root, 'src/core/i18n/messages/brand-taglines.json'), 'utf8')
 )
 const distReal = fs.realpathSync(dist)
+const sitePath = (file) => path.relative(dist, file).split(path.sep).join('/')
 const isArtifactFile = (file) => {
   const inside = (base, target) => {
     const relative = path.relative(base, target)
@@ -53,7 +54,7 @@ const resolve = (href) => {
 const docs = new Map(
   files(dist)
     // Storybook has its own HTML shell and artifact checker, not VitePress page metadata.
-    .filter((f) => f.endsWith('.html') && !path.relative(dist, f).startsWith('storybook/'))
+    .filter((f) => f.endsWith('.html') && !sitePath(f).startsWith('storybook/'))
     .map((f) => {
       assert(isArtifactFile(f), `HTML must belong to the shipped artifact: ${f}`)
       return [f, parseHTML(fs.readFileSync(f, 'utf8')).document]
@@ -61,15 +62,15 @@ const docs = new Map(
 )
 const report = { pages: docs.size, links: 0, anchors: 0, images: 0 }
 for (const [file, doc] of docs) {
-  assert(doc.querySelector('h1') || file.endsWith('/404.html'), `Missing page title: ${file}`)
-  if (file.endsWith('/404.html')) {
+  assert(doc.querySelector('h1') || sitePath(file) === '404.html', `Missing page title: ${file}`)
+  if (sitePath(file) === '404.html') {
     assert(doc.querySelector('meta[name="robots"]')?.getAttribute('content') === 'noindex')
     assert(
       !doc.querySelector('link[rel="alternate"]'),
       '404 must not advertise missing translations'
     )
   } else {
-    const route = path.relative(dist, file)
+    const route = sitePath(file)
     const alternatePath = (route.startsWith('en/') ? route.slice(3) : 'en/' + route)
       .replace(/index\.html$/, '')
       .replace(/\.html$/, '')
@@ -104,7 +105,7 @@ for (const [file, doc] of docs) {
     const href = a.getAttribute('href')
     let url
     try {
-      url = new URL(href, 'https://read.thinkstu.com/' + path.relative(dist, file))
+      url = new URL(href, 'https://read.thinkstu.com/' + sitePath(file))
     } catch {
       assert.fail(`Invalid link ${href} in ${path.relative(dist, file)}`)
     }
@@ -200,7 +201,7 @@ for (const prefix of ['', '/en']) {
     'Feature workflows need three stages and one current stage'
   )
   const docsBrand = docs.get(resolve(prefix + '/docs/')).querySelector('.VPNavBarTitle .title')
-  const productName = prefix ? 'FluentRead' : '流畅阅读'
+  const productName = 'TransLITEration'
   assert.equal(docsBrand?.querySelector('strong')?.textContent.trim(), productName)
   for (const page of [home, docs.get(resolve(prefix + '/docs/'))]) {
     assert.equal(page.querySelector('meta[property="og:site_name"]')?.getAttribute('content'), productName)
@@ -246,14 +247,14 @@ for (const prefix of ['', '/en']) {
   assert(
     home.querySelector('.bv-hero-intro > span')?.textContent.trim() ===
       (prefix
-        ? 'FluentRead is an open-source browser extension for bilingual translation.'
-        : '流畅阅读，一款开源的浏览器双语翻译插件') &&
+        ? 'TransLITEration is an open-source browser extension for bilingual reading.'
+        : 'TransLITEration 是一款开源的网页双语翻译扩展。') &&
       home.querySelector('.bv-hero h1.bv-hero-slogan')?.textContent.trim() ===
         (prefix ? brandTaglines['en-US'] : brandTaglines['zh-CN']),
     'Canonical slogan must be the headline, with the product name in the localized introduction'
   )
   assert(
-    home.querySelector('.bv-home-brand')?.textContent.includes(prefix ? 'FluentRead' : '流畅阅读'),
+    home.querySelector('.bv-home-brand')?.textContent.includes('TransLITEration'),
     'Localized product name missing'
   )
   assert(

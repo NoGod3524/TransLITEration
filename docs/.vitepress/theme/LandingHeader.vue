@@ -9,10 +9,10 @@ defineProps<{ en?: boolean; languageLink: string }>()
       <a
         class="bv-home-brand"
         :href="withBase(en ? '/en/' : '/')"
-        :aria-label="en ? 'FluentRead' : '流畅阅读'"
+        aria-label="TransLITEration"
         ><img :src="withBase('/brand-icon.webp')" width="38" height="38" alt="" />
         <span class="bv-home-brand-text"
-          ><strong :lang="en ? 'en' : 'zh-CN'">{{ en ? 'FluentRead' : '流畅阅读' }}</strong></span
+          ><strong :lang="en ? 'en' : 'zh-CN'">TransLITEration</strong></span
         ></a
       >
       <div class="bv-home-links">
@@ -22,7 +22,7 @@ defineProps<{ en?: boolean; languageLink: string }>()
         <a :href="withBase((en ? '/en' : '') + '/docs/')">{{ en ? 'Docs' : '使用文档' }}</a>
         <a
           href="https://github.com/FluentRead/FluentRead"
-          aria-label="GitHub"
+          aria-label="FluentRead (GitHub)"
           target="_blank"
           rel="noopener noreferrer"
           ><svg viewBox="0 0 24 24" aria-hidden="true">

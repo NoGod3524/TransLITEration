@@ -1,5 +1,5 @@
-EXTrans
-An independent browser translation extension based on FluentRead 0.0.42.
+TransLITEration
+A lightweight bilingual browser translation extension based on FluentRead 0.0.42.
 Upstream source and contributor history
 https://github.com/FluentRead/FluentRead/tree/6c7754a016890c3be13e583026ef47d69c95c836
 
@@ -7,7 +7,7 @@ Modified on 2026-11-23. This edition defaults to on-device translation,
 adds shortcuts to model and API settings, changes webpage translation styling,
 and preserves links, glossary entries and inline formatting during local translation.
 
-EXTrans and FluentRead are distributed under version 3 of the GNU General Public
+TransLITEration and FluentRead are distributed under version 3 of the GNU General Public
 License. The full license is included in LICENSE. Original copyrights and
 third-party notices are retained. Component notices are in third-party-notices
 in the extension and public/third-party-notices in the source.
