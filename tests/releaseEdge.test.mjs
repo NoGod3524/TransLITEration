@@ -48,10 +48,19 @@ test('Edge release verification refuses symlinked files, directories and unsafe 
     await mkdir(directory);
     await writeFile(path.join(directory, 'manifest.json'), '{}');
     const createArchive = () => new JSZip().file('manifest.json', '{}');
-    await symlink('manifest.json', path.join(directory, 'link.json'));
+    const entryLink = path.join(directory, 'link.json');
+    try {
+      await symlink('manifest.json', entryLink, 'file');
+    } catch (error) {
+      // 普通 Windows 账号可创建目录联接，同样会产生待拒绝的符号链接目录项。
+      if (process.platform !== 'win32' || error.code !== 'EPERM') throw error;
+      const entryTarget = path.join(root, 'target');
+      await mkdir(entryTarget);
+      await symlink(entryTarget, entryLink, 'junction');
+    }
     await assert.rejects(verifyEdgeArchive(await createArchive().generateAsync({type: 'nodebuffer'}), directory, {}), /符号链接/);
-    await rm(path.join(directory, 'link.json'));
-    await symlink('build', path.join(root, 'linked-build'));
+    await rm(entryLink);
+    await symlink(directory, path.join(root, 'linked-build'), process.platform === 'win32' ? 'junction' : 'dir');
     await assert.rejects(verifyEdgeArchive(await createArchive().generateAsync({type: 'nodebuffer'}), path.join(root, 'linked-build'), {}), /符号链接/);
     for (const archive of [
       createArchive().file('../escaped.js', 'unsafe'),
