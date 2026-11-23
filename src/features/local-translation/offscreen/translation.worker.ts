@@ -12,7 +12,7 @@ import {
     getLocalTranslationModel, resolveOpusTranslationRepository,
     LOCAL_TRANSLATION_DTYPE, LOCAL_TRANSLATION_MODEL_REMOTE_HOST,
 } from '@/src/core/config/localTranslation';
-import {assertLocalTranslationOutput, hunyuanTranslationPrompt, splitLocalTranslationText} from '@/src/core/translation/localInference';
+import {assertLocalTranslationOutput, hunyuanTranslationPrompt, localInferenceChunks} from '@/src/core/translation/localInference';
 import {getTranslationArtifacts, matchTranslationArtifact, translationArtifactBlob} from './artifactStore';
 import {supportsHunyuanTranslation} from '@/src/platform/browser/localTranslationSupport';
 import {configureOnnxWasmBackend, withCompressedWasmBinary} from '@/src/shared/onnx/wasmBinary';
@@ -139,10 +139,10 @@ async function translate(request: Extract<WorkerRequest, {type: 'translate'}>): 
     const stop = new InterruptableStoppingCriteria();
     const timer = self.setTimeout(() => { abort.abort(); stop.interrupt(); }, MAX_INFERENCE_MS);
     try {
-        const chunks = splitLocalTranslationText(request.text);
+        const chunks = localInferenceChunks(request.text);
         const results: string[] = [];
-        for (const chunk of chunks) {
-            if (!chunk.trim()) { results.push(chunk); continue; }
+        for (const {text: chunk, literal} of chunks) {
+            if (literal) { results.push(chunk); continue; }
             let translated: string;
             if (isHunyuan) {
                 const response = await paceLocalInference(() => (engine as Wllama).createChatCompletion({

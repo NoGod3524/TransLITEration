@@ -1,8 +1,38 @@
+# EXTrans
+
+一款用于 Microsoft Edge 的开源网页双语翻译扩展。原文和译文上下对照，向下滚动会补译新段落，按 **Alt + T** 可恢复原文。带字幕轨的 YouTube 视频也能显示双语字幕。[English](../README.md)
+
+## 构建并安装到 Edge
+
+按 `.nvmrc` 使用 Node.js 22.23.4，pnpm 版本由 `package.json` 固定。在含有 `package.json` 的源码根目录运行以下命令。
+
+```sh
+corepack pnpm install --frozen-lockfile --ignore-scripts
+corepack pnpm zip:edge
+```
+
+打开 `edge://extensions`，开启「开发人员模式」，选择「加载解压缩的扩展」，再选 `.output/edge-mv3` 文件夹。扩展列表中显示的名称是 **EXTrans**。
+
+## 翻译方式
+
+- **本地翻译**　从扩展弹窗下载一次中英离线语言包（239 MB），之后中英文文本可以断网翻译。设置里也可以选择自己运行的 Ollama。
+- **自带 API**　在 OpenAI 兼容服务设置中填写服务地址、自己的密钥和模型，再将其选为翻译服务。待译文本发给所选服务，费用按该服务的账号计费。EXTrans 没有内购。
+- **视频字幕**　在有字幕轨的 YouTube 视频中打开扩展的视频控制，选择双语字幕。切到全屏也能看两行。大幅快进后，本地模型处理新句子时，中文可能稍晚于原文出现。[字幕设置](../docs/guide/video-subtitles.md)
+
+## 来源与许可
+
+EXTrans 基于 [FluentRead 0.0.42](https://github.com/FluentRead/FluentRead/tree/6c7754a016890c3be13e583026ef47d69c95c836) 独立维护。2026-11-23 整理的改动包括默认启用本地翻译、在弹窗中提供本地与 API 设置入口、把网页译文改为常规字重，以及修复本地翻译时链接、术语和行内格式可能损坏的问题。网页翻译和视频字幕引擎来自 FluentRead。
+
+源码按 [GNU GPL v3](../LICENSE) 分发，原贡献者保留相应著作权。第三方组件和字体沿用各自的许可，详见[第三方声明](../public/third-party-notices/)和[字体署名](../assets/interface-fonts/NOTICE.md)。语言包单独下载。
+
+<details>
+<summary>FluentRead 上游原始说明、商店链接、赞助及贡献者</summary>
+
 <div align="center">
 
 <img src="../assets/brand/icon-512.png" alt="流畅阅读" width="96" />
 
-# 流畅阅读
+## 流畅阅读
 
 **让语言更近，让世界更大。**
 
@@ -119,3 +149,5 @@
 流畅阅读按 [GPL-3.0](../LICENSE) 开源发布，第三方组件的来源与许可见[第三方声明](../public/third-party-notices/)。
 
 设置和学习记录默认保存在本机，云端翻译由所选服务处理。Google Drive 配置同步（Chrome 测试功能）可将完整配置（含服务凭据）备份到自己的云盘，不包含单词本、聊天记录和用量统计。权限、加密及删除方式见[隐私政策](https://read.thinkstu.com/guide/privacy)。
+
+</details>

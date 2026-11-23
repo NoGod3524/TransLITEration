@@ -34,6 +34,7 @@ const supportedUserscriptServices = new Set([
 ]);
 supportedUserscriptServices.delete(services.chromeTranslator);
 supportedUserscriptServices.delete(services.chatgptPlan);
+supportedUserscriptServices.delete(services.localTranslation);
 
 function isRecord(value: unknown): value is Record<string, unknown> {
     return value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -56,7 +57,9 @@ export function normalizeUserscriptConfig(value: unknown): Config {
     const rawVideoService = isRecord(value) ? value.videoService : undefined;
     const rawInputBoxTranslationService = isRecord(value) ? value.inputBoxTranslationService : undefined;
     const next = normalizeConfig(value);
-    if (typeof rawService === 'string' && !isUserscriptServiceSupported(rawService)) {
+    if (rawService === undefined) {
+        next.service = services.freeTranslation;
+    } else if (typeof rawService === 'string' && !isUserscriptServiceSupported(rawService)) {
         next.service = services.microsoft;
     } else if (!isUserscriptServiceSupported(next.service)) {
         next.service = services.microsoft;
@@ -125,6 +128,7 @@ function allowLegacyOllamaWithoutApiKey(next: Config): void {
  */
 async function migrateLegacyConfig(): Promise<Config> {
     const next = new Config();
+    next.service = services.freeTranslation;
     next.disableFloatingBall = false;
     next.contextMenuEnabled = false;
     next.disableImageTranslator = true;

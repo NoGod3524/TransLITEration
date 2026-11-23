@@ -52,7 +52,7 @@
     "learning.collection.exportFailed": "Impossible d’exporter les éléments enregistrés",
     "learning.collection.largeImport": "Ce fichier est volumineux et sa lecture peut prendre du temps. Continuer l’importation ?",
     "learning.collection.continueImport": "Continuer l’importation",
-    "learning.collection.fileReadFailed": "Impossible de lire le fichier. Choisissez un fichier JSON d’éléments enregistrés exporté par FluentRead.",
+    "learning.collection.fileReadFailed": "Impossible de lire le fichier. Choisissez un fichier JSON d’éléments enregistrés exporté par EXTrans.",
     "learning.collection.importFailed": "Impossible d’importer les éléments enregistrés",
     "learning.collection.studySteps": "Écouter · Lire la traduction · Ajouter une explication",
     "learning.collection.understand": "Comprendre cette phrase",

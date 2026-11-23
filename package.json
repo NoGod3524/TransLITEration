@@ -1,5 +1,5 @@
 {
-  "name": "FluentRead-流畅阅读",
+  "name": "extrans",
   "description": "Read web pages in two languages, translate selected text, and choose from multiple translation services.",
   "private": true,
   "version": "0.0.42",
@@ -34,7 +34,7 @@
     "safari:package": "node scripts/safari/package.mjs",
     "build:thunderbird": "pnpm build:firefox && node scripts/thunderbird/package.mjs",
     "zip": "node scripts/testing/run-resource-safe.mjs -- wxt zip",
-    "zip:edge": "node scripts/testing/run-resource-safe.mjs -- wxt zip -b edge && node scripts/release/verify-edge.mjs",
+    "zip:edge": "node scripts/testing/run-resource-safe.mjs -- node node_modules/wxt/bin/wxt.mjs zip -b edge && node scripts/release/verify-edge.mjs",
     "zip:firefox": "node scripts/testing/run-resource-safe.mjs -- wxt zip -b firefox",
     "compile": "node scripts/testing/verify-pinned-userscript-languages.mjs && node scripts/testing/run-typecheck.mjs",
     "test": "node scripts/testing/run-resource-safe.mjs -- vitest run",

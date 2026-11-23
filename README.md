@@ -1,8 +1,38 @@
+# EXTrans
+
+Bilingual webpage translation for Microsoft Edge. Read the original and translation together, translate new paragraphs as you scroll, and switch back with **Alt + T**. You can also show two subtitle lines on YouTube videos that have a caption track. [简体中文](./misc/README_ZH.md)
+
+## Build and load in Edge
+
+Use Node.js 22.23.4 as pinned in `.nvmrc` and the pnpm version in `package.json`. From the directory containing `package.json`, run
+
+```sh
+corepack pnpm install --frozen-lockfile --ignore-scripts
+corepack pnpm zip:edge
+```
+
+Open `edge://extensions`, turn on **Developer mode**, choose **Load unpacked**, and select `.output/edge-mv3`. The extension is listed as **EXTrans**.
+
+## Translation options
+
+- **On your device.** Open the extension and download the Chinese–English language pack (239 MB) once. After the download, supported text translates offline. You can also select a running Ollama service in settings.
+- **With your own API.** Open the OpenAI-compatible provider settings, enter your service address, key and model, then select that provider. It receives the text you translate and bills according to your account. EXTrans has no in-app purchases.
+- **YouTube.** Open a captioned video, choose bilingual subtitles in the extension's video controls, and keep playing or enter fullscreen. The Chinese line can briefly follow the original after a large seek while the local model translates. [Video controls](./docs/guide/video-subtitles.md)
+
+## Source and license
+
+EXTrans is an independently maintained fork of [FluentRead 0.0.42](https://github.com/FluentRead/FluentRead/tree/6c7754a016890c3be13e583026ef47d69c95c836). The changes prepared on 2026-11-23 make local translation the default, expose local and API settings in the popup, use regular-weight webpage translations, and preserve links, glossary entries and inline formatting during local translation. The webpage and video subtitle engines originate in FluentRead.
+
+The source is distributed under the [GNU GPL v3](./LICENSE). The original contributors retain their copyrights. Third-party components retain the terms listed in the [notices](./public/third-party-notices/) and [font credits](./assets/interface-fonts/NOTICE.md). Language packs download separately.
+
+<details>
+<summary>Original FluentRead README, store listings, sponsors and contributors</summary>
+
 <div align="center">
 
 <img src="./assets/brand/icon-512.png" alt="FluentRead" width="96" />
 
-# FluentRead
+## FluentRead
 
 **Closer languages. A bigger world.**
 
@@ -120,3 +150,5 @@ Thank you to everyone who has contributed to FluentRead, including the many we c
 FluentRead is released under [GPL-3.0](./LICENSE). See [third-party notices](./public/third-party-notices/) for component attribution and licenses.
 
 Settings and learning records stay local by default; cloud translation uses your selected provider. Optional cloud configuration backup supports Google Drive and [WebDAV](https://read.thinkstu.com/en/guide/webdav), including service credentials while excluding wordbooks, conversations, and usage statistics. See the [privacy policy](https://read.thinkstu.com/en/guide/privacy) for permissions, encryption, and deletion details.
+
+</details>

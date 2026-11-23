@@ -629,7 +629,7 @@ export class Config {
         this.to = defaultOption.to;
         this.excludedLanguages = [];
         this.style = defaultOption.style;
-        this.translationAppearance = normalizeTranslationAppearance(DEFAULT_TRANSLATION_APPEARANCE); // 默认沿用各样式自带配色
+        this.translationAppearance = {...DEFAULT_TRANSLATION_APPEARANCE, fontWeight: 'normal'};
         this.browserDefaultTranslationFont = false;
         this.translationStyleProfiles = [];
         this.activeTranslationStyleProfileId = '';
@@ -1262,7 +1262,7 @@ export function normalizeConfig(value: unknown): Config {
     normalized.activeSentenceHighlightProfileId = typeof source.activeSentenceHighlightProfileId === 'string'
         && normalized.bilingualSentenceHighlightProfiles.some(profile => profile.id === source.activeSentenceHighlightProfileId)
         ? source.activeSentenceHighlightProfileId : '';
-    normalized.translationAppearance = normalizeTranslationAppearance(source.translationAppearance);
+    normalized.translationAppearance = normalizeTranslationAppearance(source.translationAppearance ?? normalized.translationAppearance);
     normalized.browserDefaultTranslationFont = source.browserDefaultTranslationFont === true;
     normalized.translationStyleProfiles = normalizeTranslationStyleProfiles(source.translationStyleProfiles);
     normalized.activeTranslationStyleProfileId = typeof source.activeTranslationStyleProfileId === 'string'

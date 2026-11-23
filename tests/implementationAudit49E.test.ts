@@ -39,6 +39,7 @@ import {spawn} from 'node:child_process';
 import {mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
 import {createRequire} from 'node:module';
 const {buildSync} = createRequire(createRequire(resolve(process.cwd(), 'package.json')).resolve('vite'))('esbuild');
 import {createDocumentSegmentTranslator, type DocumentTranslationGateway} from '@/src/features/document-translation/services/translation';
@@ -223,7 +224,7 @@ describe('audit 49 E actual translation and cache entries', () => {
         const variant = baseline ? 'baseline' : 'current', bundled = evidence + '/inference-' + variant + '.mjs';
         buildSync({entryPoints: [(baseline ? process.env.AUDIT_E_BASELINE_SOURCE_ROOT! : root) + '/src/core/translation/localInference.ts'], bundle: true, platform: 'node', format: 'esm', outfile: bundled, alias: {'@': root}, logLevel: 'silent'});
         const probe = evidence + '/probe-' + variant + '.mjs';
-        writeFileSync(probe, `import {splitLocalTranslationText} from ${JSON.stringify(bundled)};\nimport assert from 'node:assert/strict';\nprocess.stdout.write('PRODUCTION_MODULE_LOADED\\n');\nfor (const limit of [1, 0, -1, 1.5, NaN, Infinity]) assert.throws(()=>splitLocalTranslationText('😀end', limit), RangeError);\nassert.deepEqual(splitLocalTranslationText('😀end',2),['😀','en','d']);\nprocess.stdout.write('PROBE_FINISHED\\n');\n`);
+        writeFileSync(probe, `import {splitLocalTranslationText} from ${JSON.stringify(pathToFileURL(bundled).href)};\nimport assert from 'node:assert/strict';\nprocess.stdout.write('PRODUCTION_MODULE_LOADED\\n');\nfor (const limit of [1, 0, -1, 1.5, NaN, Infinity]) assert.throws(()=>splitLocalTranslationText('😀end', limit), RangeError);\nassert.deepEqual(splitLocalTranslationText('😀end',2),['😀','en','d']);\nprocess.stdout.write('PROBE_FINISHED\\n');\n`);
         const result = await new Promise<{exit: number | null; signal: string | null; loaded: boolean; timeout: boolean; output: string}>((resolve, reject) => {
             const child = spawn(process.execPath, [probe], {detached: true, stdio: ['ignore', 'pipe', 'pipe']});
             let output = '', timeout = false, timer: ReturnType<typeof setTimeout>;

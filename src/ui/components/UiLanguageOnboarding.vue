@@ -8,7 +8,7 @@
   <section ref="onboardingRoot" class="language-onboarding" data-testid="ui-language-onboarding" data-i18n-ignore
     role="dialog" aria-modal="true" aria-labelledby="language-onboarding-title" :aria-busy="confirming || committed">
     <div class="language-onboarding-card onboarding-form" data-testid="onboarding-language-step">
-      <div class="onboarding-brand"><img src="/icon/128.png" alt="" /><strong>{{ onboardingProductNames[selectedLanguage] }}</strong></div>
+      <div class="onboarding-brand"><img :src="'/icon/128.png'" alt="" /><strong>{{ productName }}</strong></div>
       <h1 id="language-onboarding-title">{{ messageZh('language.onboardingTitle') }}<small>{{ messageEn('language.onboardingTitle') }}</small></h1>
       <div class="onboarding-language-options" role="radiogroup" :aria-label="bilingualMessage('language.onboardingLabel')">
         <button v-for="option in languageOptions" :key="option.value" ref="languageOptionButtons"
@@ -34,7 +34,7 @@ import {
   type UiLanguage,
 } from '@/src/core/i18n';
 import {useUiI18n} from '@/src/ui/i18n';
-import {onboardingChineseMessages, onboardingEnglishMessages, onboardingProductNames, type OnboardingMessageKey} from '@/src/core/i18n/messages/onboarding';
+import {onboardingChineseMessages, onboardingEnglishMessages, productName, type OnboardingMessageKey} from '@/src/core/i18n/messages/onboarding';
 import {useSettingsActionContext} from '@/src/features/settings/model/useSettingsActionContext';
 
 const props = defineProps<{

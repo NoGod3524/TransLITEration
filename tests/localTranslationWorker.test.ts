@@ -27,6 +27,19 @@ async function start() {
     return {postMessage, send: (value: unknown) => listener({data: value})};
 }
 const command = {type: 'translate', model: LOCAL_TRANSLATION_MODEL_IDS.opusZhEn, text: 'Hello', sourceLanguage: 'en', targetLanguage: 'zh'};
+it('keeps glossary, inline code, privacy and structural markers out of the model', async () => {
+    const inference = vi.fn(async (text: string) => [{translation_text: text === 'Read' ? '阅读' : '解释'}]);
+    mocks.pipeline.mockResolvedValue(inference);
+    const scope = await start();
+    const term = '__FRTERM_abcdef123456_0__', code = '__FRCODE_0011223344556677_1__';
+    const privacy = '__FRP_ABCDEFGHIJKLMNOPABCDEFGH_0__';
+    const begin = '___FLUENTREAD_sample_0_BEGIN___', end = '___FLUENTREAD_sample_0_END___';
+    const original = begin + 'Read ' + term + ' <g1>explain</g1> ' + code + '/' + privacy + '.' + end;
+    const expected = begin + '阅读 ' + term + ' <g1>解释</g1> ' + code + '/' + privacy + '.' + end;
+    expect(await reply(scope, {...command, text: original, requestId: 1})).toMatchObject({success: true, result: expected});
+    expect(inference.mock.calls.map(([text]) => text)).toEqual(['Read', 'explain']);
+});
+
 async function reply(scope: Awaited<ReturnType<typeof start>>, value: Record<string, unknown>) {
     scope.send(value);
     await vi.waitFor(() => expect(scope.postMessage.mock.calls.some(([message]) => message.requestId === value.requestId)).toBe(true));
@@ -166,7 +179,10 @@ describe('actual local translation Worker message boundary', () => {
         const engine = hunyuanEngine();engine.loadModel.mockRejectedValue(new Error('model load failed'));
         mocks.engine.mockReturnValue(engine);mocks.artifacts.mockReturnValue(mode === 'missing-artifact' ? [] : [{}]);
         mocks.artifactBlob.mockResolvedValue(new Blob(['model']));mocks.supportsHunyuan.mockReturnValue(mode !== 'unsupported');
-        if (mode === 'gpu-and-cpu-load') {vi.stubGlobal('navigator', {gpu: {}});vi.stubGlobal('WebAssembly', {Suspending: class {}});}
+        if (mode === 'gpu-and-cpu-load') {
+            vi.stubGlobal('navigator', {gpu: {}});vi.stubGlobal('WebAssembly', {Suspending: class {}});
+            engine.exit.mockRejectedValue(new Error('failed model cleanup'));
+        }
         const scope = await start();
         expect(await reply(scope, {...command, model: LOCAL_TRANSLATION_MODEL_IDS.hunyuan, requestId: 1})).toMatchObject({success: false,
             error: mode === 'unsupported' ? 'LOCAL_TRANSLATION_BROWSER_UNSUPPORTED' : mode === 'missing-artifact' ? 'LOCAL_TRANSLATION_INVALID_MODEL' : 'model load failed'});

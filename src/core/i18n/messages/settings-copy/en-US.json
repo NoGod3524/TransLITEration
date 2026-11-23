@@ -52,7 +52,7 @@
     "learning.collection.exportFailed": "Could not export saved items",
     "learning.collection.largeImport": "This saved-items file is large and may take some time to read. Continue importing?",
     "learning.collection.continueImport": "Continue importing",
-    "learning.collection.fileReadFailed": "Could not read the file. Choose a saved-items JSON file exported by FluentRead.",
+    "learning.collection.fileReadFailed": "Could not read the file. Choose a saved-items JSON file exported by EXTrans.",
     "learning.collection.importFailed": "Could not import saved items",
     "learning.collection.studySteps": "Listen · Read the translation · Add an explanation",
     "learning.collection.understand": "Understand this sentence",

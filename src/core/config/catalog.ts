@@ -1134,7 +1134,7 @@ export const defaultOption = {
     style: 1,
     display: 1,
     hotkey: "Control",
-    service: services.freeTranslation,
+    service: services.localTranslation,
     custom: "http://localhost:11434/v1/chat/completions",
     deeplx: "",
     system_role:

@@ -75,7 +75,7 @@ describe('UiLanguageOnboarding 实际保存与生命周期', () => {
       expect(button(`[data-language="${value}"]`).textContent).toContain(names[index])
       expect(button(`[data-language="${value}"]`).getAttribute('lang')).toBe(value)
       choose(value)();await settle()
-      expect(button('.onboarding-brand strong').textContent).toBe(value === 'zh-CN' ? '流畅阅读' : 'FluentRead')
+      expect(button('.onboarding-brand strong').textContent).toBe('EXTrans')
       expect(state.selectedLanguage).toBe(value)
     }
     expect(setLanguage).not.toHaveBeenCalled();expect(saved).not.toHaveBeenCalled();expect(confirmed).not.toHaveBeenCalled()

@@ -93,7 +93,7 @@ describe('界面语言注册表', () => {
             const message = JSON.parse(contents);
             expect(Object.keys(message).sort()).toEqual(['extensionDescription', 'extensionName']);
             expect(message.extensionName).toEqual({message: i18n.translate('common.brand', languageByLocale[locale])});
-            expect(message.extensionName.message).toBe(locale === 'zh_CN' ? '流畅阅读' : 'FluentRead');
+            expect(message.extensionName.message).toBe('EXTrans');
             expect(contents).not.toContain('\n');
         }
         expect(files.filter(({relativeDest}) => relativeDest.startsWith('i18n/'))).toEqual([]);
