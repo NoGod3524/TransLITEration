@@ -872,4 +872,23 @@ describe('全文翻译视口稳定性', () => {
         controller.note();
         expect(controller.isScrolling).toBe(false);
     });
+
+    it('滚动结束时立即处理当前滚动面，并撤销空闲定时器', async () => {
+        const onIdle = vi.fn();
+        const afterIdle = vi.fn();
+        const controller = createFullPageScrollController({isActive: () => true, onIdle, afterIdle});
+        const owner = document.createElement('section');
+        const other = document.createElement('section');
+        document.body.append(owner, other);
+        controller.note(owner);
+        controller.defer(owner);
+        controller.finish(other);
+        expect(controller.isScrolling).toBe(true);
+        controller.finish(owner);
+        expect(controller.isScrolling).toBe(false);
+        expect(onIdle).toHaveBeenCalledWith([owner]);
+        expect(afterIdle).toHaveBeenCalledOnce();
+        await vi.advanceTimersByTimeAsync(220);
+        expect(afterIdle).toHaveBeenCalledOnce();
+    });
 });

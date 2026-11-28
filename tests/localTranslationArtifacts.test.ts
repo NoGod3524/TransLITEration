@@ -18,8 +18,8 @@ const cache = {
   match: vi.fn(async (key: string) => entries.get(key)?.clone()),
   put: vi.fn(async (key: string, value: Response) => { entries.set(key, value.clone()); }),
   delete: vi.fn(async (key: string) => entries.delete(key)),
-  keys: vi.fn(async (key: string, options?: {ignoreSearch?: boolean}) => [...entries.keys()]
-    .filter(value => options?.ignoreSearch ? value.split('?')[0] === key.split('?')[0] : value === key)
+  keys: vi.fn(async (key?: string, options?: {ignoreSearch?: boolean}) => [...entries.keys()]
+    .filter(value => key === undefined || (options?.ignoreSearch ? value.split('?')[0] === key.split('?')[0] : value === key))
     .map(value => new Request(value))),
 };
 beforeEach(() => {
@@ -84,7 +84,39 @@ describe('verified resumable model downloads', () => {
     await expect(translationArtifactBlob(file)).rejects.toThrow('INTEGRITY');
     entries.set(`${url}?fluent-read-part=0`, new Response(new Uint8Array(file.size), {headers: {'Content-Length': String(file.size)}}));
     expect((await translationArtifactBlob(file)).type).toBe('application/json');
-    expect((await matchTranslationArtifact(new Request(url)))?.headers.get('Content-Length')).toBe(String(file.size));
+    const matched = (await matchTranslationArtifact(new Request(url)))!;
+    expect(matched.headers.get('Content-Length')).toBe(String(file.size));
+    const reader = matched.body!.getReader();
+    await expect(matched.arrayBuffer()).rejects.toThrow(TypeError);
+    reader.releaseLock();
+    expect(new Uint8Array(await matched.arrayBuffer())).toEqual(new Uint8Array(file.size));
+    expect(matched.bodyUsed).toBe(true);
+    await expect(matched.arrayBuffer()).rejects.toThrow(TypeError);
+  });
+
+  it('reassembles parallel cache reads in index order', async () => {
+    const bytes = new Uint8Array(MODEL_CHUNK_SIZE + 1).fill(7);
+    bytes[MODEL_CHUNK_SIZE] = 9;
+    const file = fileFor(bytes), url = artifactUrl(file);
+    const first = `${url}?fluent-read-part=0`, second = `${url}?fluent-read-part=1`;
+    entries.set(`${url}?fluent-read-verified=${file.sha256}`, new Response('{}'));
+    entries.set(first, new Response(bytes.subarray(0, MODEL_CHUNK_SIZE)));
+    entries.set(second, new Response(bytes.subarray(MODEL_CHUNK_SIZE)));
+    let release!: () => void;
+    const pending = new Promise<void>(resolve => { release = resolve; });
+    cache.match.mockImplementationOnce(async key => entries.get(key)?.clone());
+    cache.match.mockImplementationOnce(async key => {
+      expect(key).toBe(first);
+      await pending;
+      return entries.get(key)?.clone();
+    });
+    const reading = translationArtifactBlob(file);
+    try {
+      await vi.waitFor(() => expect(cache.match).toHaveBeenCalledWith(second));
+    } finally { release(); }
+    const output = new Uint8Array(await (await reading).arrayBuffer());
+    expect(output[0]).toBe(7);
+    expect(output[MODEL_CHUNK_SIZE]).toBe(9);
   });
 
   it('rejects a verified receipt with a missing chunk and repairs the file on retry', async () => {
@@ -128,6 +160,7 @@ describe('verified resumable model downloads', () => {
     const state = (await createLocalTranslationDownloadManager().status()).tasks.find(task => task.model === model)!;
     expect(state.phase).toBe('paused');
     expect(state.downloadedBytes).toBeLessThan(state.totalBytes);
+    expect(cache.keys.mock.calls.filter(args => args.length === 0)).toHaveLength(1);
   });
 
   it('propagates cache read failures instead of interpreting them as missing model data', async () => {

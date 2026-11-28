@@ -6,7 +6,7 @@
   "sourceLanguage": "en",
   "targetLanguage": "zh-CN",
   "cache": false,
-  "method": "Edge keyboard Alt+T to the next animation frame with visible Chinese in the paragraph. One unique short English sentence per reading; no translation cache; browser offline. First reading after a restart with the pack already installed.",
+  "method": "Edge keyboard Alt+T to the next animation frame with visible Chinese in the paragraph. Each reading replaced the same paragraph in the same document, triggering the dynamic-source settling window. No translation cache; browser offline. First reading after a restart with the pack already installed.",
   "diagnostics": [],
   "readings": [
     {

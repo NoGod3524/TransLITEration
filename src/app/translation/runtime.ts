@@ -59,7 +59,7 @@ const broker = createTranslationBroker({
     buildTranslationCacheKey,
     // 在组合边界按构建能力移除统计依赖；broker 未注入的统计旁路默认不采集，代次为 0。
     // 扩展构建仍检查实际 origin，防止内容页把统计分散写入网页的 IndexedDB。
-    ...(import.meta.env.BROWSER === 'userscript' ? {} : {
+    ...(import.meta.env.BROWSER === 'userscript' || import.meta.env.TRANSLITERATION_LITE ? {} : {
         captureModelUsageGeneration: () => isExtensionModelUsageRuntime()
             ? getModelUsageRepository().captureGeneration()
             : 0,

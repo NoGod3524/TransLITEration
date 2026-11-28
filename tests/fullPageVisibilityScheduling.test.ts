@@ -51,6 +51,7 @@ const runtime = vi.hoisted(() => ({
     renderOptions: [] as Array<Record<string, unknown>>,
     parsedSlots: null as string[] | null,
     nativeBatchEnabled: false,
+    startTitleTranslation: vi.fn<(snapshot: {service: string}) => void>(),
     cancelQueue: vi.fn(),
     retryCallbacks: [] as Array<() => void>,
     config: {
@@ -156,10 +157,9 @@ vi.mock('@/src/features/full-page-translation/ui/translationIndicators', () => (
         return node.ownerDocument.createElement("span");
     },
 }));
-// 标题走 <head> 的独立通路，与正文候选调度无关；本文件按请求顺序核对正文译文，
-// 放行标题翻译会多出一次 translateText 调用并打乱这里的请求计账。
+// 记录标题何时启动；正文请求计账独立于标题实际向 provider 发出的请求。
 vi.mock("@/src/features/full-page-translation/content/titleTranslation", () => ({
-    startFullPageTitleTranslation: () => undefined,
+    startFullPageTitleTranslation: runtime.startTitleTranslation,
     stopFullPageTitleTranslation: () => undefined,
 }));
 vi.mock("@/src/features/full-page-translation/content/renderer", async (importOriginal) => ({
@@ -564,6 +564,7 @@ describe("全文翻译可见性锚点", () => {
         runtime.renderOptions = [];
         runtime.parsedSlots = null;
         runtime.nativeBatchEnabled = false;
+        runtime.startTitleTranslation.mockReset();
         runtime.cancelQueue.mockReset();
         runtime.retryCallbacks = [];
         runtime.config.on = true;
@@ -630,6 +631,55 @@ describe("全文翻译可见性锚点", () => {
         replacedGlobals.clear();
         // 先恢复自定义全局，再卸载 fake timers，不能把旧 fake performance 装回真实时钟环境。
         vi.useRealTimers();
+    });
+
+    it.each([false, true])('本地标题等候首个可见正文的结果，恢复时撤销等待 (%s)', async (restore) => {
+        runtime.config.service = 'localTranslation';
+        runtime.config.display = 1;
+        Object.defineProperty(window, 'innerHeight', {configurable: true, value: 600});
+        document.body.innerHTML = '<p>Read the visible paragraph first.</p>';
+        const paragraph = document.querySelector<HTMLElement>('p')!;
+        setLayoutBox(paragraph, 600, 80);
+        setViewportRect(paragraph, 20);
+        runtime.candidates.push({element: paragraph, kind: 'content', reason: 'paragraph'});
+        const body = deferred<string[]>();
+        runtime.requests.mockImplementationOnce(() => body.promise);
+        autoTranslateEnglishPage();
+        await finishScheduledWork();
+        expect(runtime.startTitleTranslation).not.toHaveBeenCalled();
+
+        TestIntersectionObserver.instances.at(-1)!.emit(paragraph, true);
+        await waitForRequestCount(1);
+        expect(runtime.startTitleTranslation).not.toHaveBeenCalled();
+        if (restore) restoreOriginalContent();
+        body.resolve(['译文']);
+        await finishScheduledWork();
+        if (restore) {
+            expect(runtime.startTitleTranslation).not.toHaveBeenCalled();
+            expect(paragraph.querySelector('.fluent-read-bilingual-content')).toBeNull();
+        } else {
+            expect(paragraph.querySelector('.fluent-read-bilingual-content')?.textContent).toBe('译文');
+            expect(runtime.startTitleTranslation).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({service: 'localTranslation'}));
+        }
+    });
+
+    it.each([false, true])('本地翻译在无正文或只有离屏候选时仍翻译标题 (%s)', async (offscreen) => {
+        runtime.config.service = 'localTranslation';
+        if (offscreen) {
+            document.body.innerHTML = '<p>Scroll down to read this paragraph.</p>';
+            const paragraph = document.querySelector<HTMLElement>('p')!;
+            setLayoutBox(paragraph, 600, 80);
+            runtime.candidates.push({element: paragraph, kind: 'content', reason: 'paragraph'});
+        }
+        autoTranslateEnglishPage();
+        await finishScheduledWork();
+        if (offscreen) {
+            expect(runtime.startTitleTranslation).not.toHaveBeenCalled();
+            TestIntersectionObserver.instances.at(-1)!.emit(document.querySelector('p')!, false);
+            await finishScheduledWork();
+        }
+        expect(runtime.requests).not.toHaveBeenCalled();
+        expect(runtime.startTitleTranslation).toHaveBeenCalledOnce();
     });
 
     it('可见性锚点跳过无法读取的布局盒，并优先找到开放 ShadowRoot 内的渲染盒', () => {

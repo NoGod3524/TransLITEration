@@ -7,6 +7,17 @@ Modified on 2026-11-23. This edition defaults to on-device translation,
 adds shortcuts to model and API settings, changes webpage translation styling,
 and preserves links, glossary entries and inline formatting during local translation.
 
+Modified on 2026-11-27. This edition focuses on bilingual webpage translation,
+caption translation, on-device models and user-configured API endpoints.
+The toolbar and preferences were rebuilt with browser controls, optional
+reading features were removed from the extension build, and scroll dispatch
+now responds to the browser's scroll completion event.
+
+The first independent release, v0.1.0, repackages the pinned CPU version of
+ONNX Runtime Web with Binaryen size optimization. The reproducible build
+is in scripts/wasm/manga-onnx-build.ts. The runtime retains its original MIT
+license and notices.
+
 TransLITEration and FluentRead are distributed under version 3 of the GNU General Public
 License. The full license is included in LICENSE. Original copyrights and
 third-party notices are retained. Component notices are in third-party-notices

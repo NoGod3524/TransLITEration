@@ -1,0 +1,649 @@
+{
+  "date": "2026-11-23",
+  "environment": {
+    "edge": "158.0.4370.33",
+    "cpu": "Intel(R) Core(TM) Ultra 7 256V",
+    "platform": "win32 10.0.26200",
+    "model": "fluentread/opus-zh-en",
+    "launchMode": "headless Edge, disposable persistent profile",
+    "focusPolicy": "no foreground window, no focus manipulation"
+  },
+  "method": "Eight independent browser restarts per development build in the listed order, four full passes and four first-only passes per version. The model pack is installed. Each measurement runs offline on the same local static English fixtures (nine short pages plus scroll); translation cache disabled. Alt+T to visible Chinese, with no offscreen document before first translation. Warm median pools the eight later sentences across four passes.",
+  "metrics": {
+    "old": {
+      "coldMedianMs": 2432.5,
+      "coldSamplesMs": [
+        2694,
+        2333,
+        2360,
+        2174,
+        2620,
+        2505,
+        2652,
+        2202
+      ],
+      "warmMedianMs": 505.5,
+      "scrollMedianMs": 878.0
+    },
+    "new": {
+      "coldMedianMs": 2240.5,
+      "coldSamplesMs": [
+        2295,
+        1787,
+        1971,
+        1981,
+        2186,
+        2548,
+        2610,
+        2385
+      ],
+      "warmMedianMs": 465.5,
+      "scrollMedianMs": 747.5
+    }
+  },
+  "outputs": {
+    "sentences": 9,
+    "identicalAcrossAllRuns": 9
+  },
+  "bytes": {
+    "oldZip": 21606786,
+    "newZip": 21606854
+  },
+  "runs": [
+    {
+      "version": "old",
+      "run": "final-01-old",
+      "firstMs": 2694,
+      "nextEightMedianMs": 521,
+      "scrollMs": 965,
+      "readings": [
+        {
+          "source": "The library opens every morning and lends books to local readers.",
+          "translated": "图书馆每天上午开放,向当地读者借书。",
+          "elapsedMs": 2694
+        },
+        {
+          "source": "A blue bus crossed the old bridge before the rain started.",
+          "translated": "雨还没下雨,一辆蓝色巴士就越过了旧桥。",
+          "elapsedMs": 596
+        },
+        {
+          "source": "The farmer sells fresh vegetables at the market every Sunday.",
+          "translated": "农民们每周日都在市场销售新鲜蔬菜。",
+          "elapsedMs": 509
+        },
+        {
+          "source": "Our train arrived at the station just before the sun went down.",
+          "translated": "我们的火车在太阳落山前到达车站",
+          "elapsedMs": 480
+        },
+        {
+          "source": "The small museum opens its doors to visitors after breakfast.",
+          "translated": "小博物馆在早餐后向游客敞开大门。",
+          "elapsedMs": 513
+        },
+        {
+          "source": "A red bicycle was leaning against the wall beside the garden.",
+          "translated": "一辆红色自行车靠在花园旁边的墙上",
+          "elapsedMs": 529
+        },
+        {
+          "source": "We watched the children play by the lake on a sunny afternoon.",
+          "translated": "我们在一个阳光明媚的下午 看着孩子们在湖边玩耍",
+          "elapsedMs": 663
+        },
+        {
+          "source": "Please leave your books on the table near the open window.",
+          "translated": "请把书放在桌子上 窗子开着",
+          "elapsedMs": 497
+        },
+        {
+          "source": "The workers finished repairing the road before the first snow fell.",
+          "translated": "工人在第一次雪落之前完成了道路修复工作。",
+          "elapsedMs": 530
+        }
+      ]
+    },
+    {
+      "version": "new",
+      "run": "final-02-new",
+      "firstMs": 2295,
+      "nextEightMedianMs": 455,
+      "scrollMs": 713,
+      "readings": [
+        {
+          "source": "The library opens every morning and lends books to local readers.",
+          "translated": "图书馆每天上午开放,向当地读者借书。",
+          "elapsedMs": 2295
+        },
+        {
+          "source": "A blue bus crossed the old bridge before the rain started.",
+          "translated": "雨还没下雨,一辆蓝色巴士就越过了旧桥。",
+          "elapsedMs": 676
+        },
+        {
+          "source": "The farmer sells fresh vegetables at the market every Sunday.",
+          "translated": "农民们每周日都在市场销售新鲜蔬菜。",
+          "elapsedMs": 490
+        },
+        {
+          "source": "Our train arrived at the station just before the sun went down.",
+          "translated": "我们的火车在太阳落山前到达车站",
+          "elapsedMs": 463
+        },
+        {
+          "source": "The small museum opens its doors to visitors after breakfast.",
+          "translated": "小博物馆在早餐后向游客敞开大门。",
+          "elapsedMs": 396
+        },
+        {
+          "source": "A red bicycle was leaning against the wall beside the garden.",
+          "translated": "一辆红色自行车靠在花园旁边的墙上",
+          "elapsedMs": 400
+        },
+        {
+          "source": "We watched the children play by the lake on a sunny afternoon.",
+          "translated": "我们在一个阳光明媚的下午 看着孩子们在湖边玩耍",
+          "elapsedMs": 517
+        },
+        {
+          "source": "Please leave your books on the table near the open window.",
+          "translated": "请把书放在桌子上 窗子开着",
+          "elapsedMs": 398
+        },
+        {
+          "source": "The workers finished repairing the road before the first snow fell.",
+          "translated": "工人在第一次雪落之前完成了道路修复工作。",
+          "elapsedMs": 447
+        }
+      ]
+    },
+    {
+      "version": "new",
+      "run": "final-03-new",
+      "firstMs": 1787,
+      "nextEightMedianMs": 471.5,
+      "scrollMs": 909,
+      "readings": [
+        {
+          "source": "The library opens every morning and lends books to local readers.",
+          "translated": "图书馆每天上午开放,向当地读者借书。",
+          "elapsedMs": 1787
+        },
+        {
+          "source": "A blue bus crossed the old bridge before the rain started.",
+          "translated": "雨还没下雨,一辆蓝色巴士就越过了旧桥。",
+          "elapsedMs": 546
+        },
+        {
+          "source": "The farmer sells fresh vegetables at the market every Sunday.",
+          "translated": "农民们每周日都在市场销售新鲜蔬菜。",
+          "elapsedMs": 446
+        },
+        {
+          "source": "Our train arrived at the station just before the sun went down.",
+          "translated": "我们的火车在太阳落山前到达车站",
+          "elapsedMs": 414
+        },
+        {
+          "source": "The small museum opens its doors to visitors after breakfast.",
+          "translated": "小博物馆在早餐后向游客敞开大门。",
+          "elapsedMs": 399
+        },
+        {
+          "source": "A red bicycle was leaning against the wall beside the garden.",
+          "translated": "一辆红色自行车靠在花园旁边的墙上",
+          "elapsedMs": 463
+        },
+        {
+          "source": "We watched the children play by the lake on a sunny afternoon.",
+          "translated": "我们在一个阳光明媚的下午 看着孩子们在湖边玩耍",
+          "elapsedMs": 564
+        },
+        {
+          "source": "Please leave your books on the table near the open window.",
+          "translated": "请把书放在桌子上 窗子开着",
+          "elapsedMs": 480
+        },
+        {
+          "source": "The workers finished repairing the road before the first snow fell.",
+          "translated": "工人在第一次雪落之前完成了道路修复工作。",
+          "elapsedMs": 530
+        }
+      ]
+    },
+    {
+      "version": "old",
+      "run": "final-04-old",
+      "firstMs": 2333,
+      "nextEightMedianMs": 522,
+      "scrollMs": 878,
+      "readings": [
+        {
+          "source": "The library opens every morning and lends books to local readers.",
+          "translated": "图书馆每天上午开放,向当地读者借书。",
+          "elapsedMs": 2333
+        },
+        {
+          "source": "A blue bus crossed the old bridge before the rain started.",
+          "translated": "雨还没下雨,一辆蓝色巴士就越过了旧桥。",
+          "elapsedMs": 665
+        },
+        {
+          "source": "The farmer sells fresh vegetables at the market every Sunday.",
+          "translated": "农民们每周日都在市场销售新鲜蔬菜。",
+          "elapsedMs": 565
+        },
+        {
+          "source": "Our train arrived at the station just before the sun went down.",
+          "translated": "我们的火车在太阳落山前到达车站",
+          "elapsedMs": 502
+        },
+        {
+          "source": "The small museum opens its doors to visitors after breakfast.",
+          "translated": "小博物馆在早餐后向游客敞开大门。",
+          "elapsedMs": 450
+        },
+        {
+          "source": "A red bicycle was leaning against the wall beside the garden.",
+          "translated": "一辆红色自行车靠在花园旁边的墙上",
+          "elapsedMs": 530
+        },
+        {
+          "source": "We watched the children play by the lake on a sunny afternoon.",
+          "translated": "我们在一个阳光明媚的下午 看着孩子们在湖边玩耍",
+          "elapsedMs": 598
+        },
+        {
+          "source": "Please leave your books on the table near the open window.",
+          "translated": "请把书放在桌子上 窗子开着",
+          "elapsedMs": 480
+        },
+        {
+          "source": "The workers finished repairing the road before the first snow fell.",
+          "translated": "工人在第一次雪落之前完成了道路修复工作。",
+          "elapsedMs": 514
+        }
+      ]
+    },
+    {
+      "version": "new",
+      "run": "final-05-new",
+      "firstMs": 1971,
+      "nextEightMedianMs": 454.5,
+      "scrollMs": 750,
+      "readings": [
+        {
+          "source": "The library opens every morning and lends books to local readers.",
+          "translated": "图书馆每天上午开放,向当地读者借书。",
+          "elapsedMs": 1971
+        },
+        {
+          "source": "A blue bus crossed the old bridge before the rain started.",
+          "translated": "雨还没下雨,一辆蓝色巴士就越过了旧桥。",
+          "elapsedMs": 545
+        },
+        {
+          "source": "The farmer sells fresh vegetables at the market every Sunday.",
+          "translated": "农民们每周日都在市场销售新鲜蔬菜。",
+          "elapsedMs": 480
+        },
+        {
+          "source": "Our train arrived at the station just before the sun went down.",
+          "translated": "我们的火车在太阳落山前到达车站",
+          "elapsedMs": 442
+        },
+        {
+          "source": "The small museum opens its doors to visitors after breakfast.",
+          "translated": "小博物馆在早餐后向游客敞开大门。",
+          "elapsedMs": 396
+        },
+        {
+          "source": "A red bicycle was leaning against the wall beside the garden.",
+          "translated": "一辆红色自行车靠在花园旁边的墙上",
+          "elapsedMs": 399
+        },
+        {
+          "source": "We watched the children play by the lake on a sunny afternoon.",
+          "translated": "我们在一个阳光明媚的下午 看着孩子们在湖边玩耍",
+          "elapsedMs": 500
+        },
+        {
+          "source": "Please leave your books on the table near the open window.",
+          "translated": "请把书放在桌子上 窗子开着",
+          "elapsedMs": 418
+        },
+        {
+          "source": "The workers finished repairing the road before the first snow fell.",
+          "translated": "工人在第一次雪落之前完成了道路修复工作。",
+          "elapsedMs": 467
+        }
+      ]
+    },
+    {
+      "version": "old",
+      "run": "final-06-old",
+      "firstMs": 2360,
+      "nextEightMedianMs": 472,
+      "scrollMs": 746,
+      "readings": [
+        {
+          "source": "The library opens every morning and lends books to local readers.",
+          "translated": "图书馆每天上午开放,向当地读者借书。",
+          "elapsedMs": 2360
+        },
+        {
+          "source": "A blue bus crossed the old bridge before the rain started.",
+          "translated": "雨还没下雨,一辆蓝色巴士就越过了旧桥。",
+          "elapsedMs": 612
+        },
+        {
+          "source": "The farmer sells fresh vegetables at the market every Sunday.",
+          "translated": "农民们每周日都在市场销售新鲜蔬菜。",
+          "elapsedMs": 497
+        },
+        {
+          "source": "Our train arrived at the station just before the sun went down.",
+          "translated": "我们的火车在太阳落山前到达车站",
+          "elapsedMs": 464
+        },
+        {
+          "source": "The small museum opens its doors to visitors after breakfast.",
+          "translated": "小博物馆在早餐后向游客敞开大门。",
+          "elapsedMs": 433
+        },
+        {
+          "source": "A red bicycle was leaning against the wall beside the garden.",
+          "translated": "一辆红色自行车靠在花园旁边的墙上",
+          "elapsedMs": 480
+        },
+        {
+          "source": "We watched the children play by the lake on a sunny afternoon.",
+          "translated": "我们在一个阳光明媚的下午 看着孩子们在湖边玩耍",
+          "elapsedMs": 564
+        },
+        {
+          "source": "Please leave your books on the table near the open window.",
+          "translated": "请把书放在桌子上 窗子开着",
+          "elapsedMs": 447
+        },
+        {
+          "source": "The workers finished repairing the road before the first snow fell.",
+          "translated": "工人在第一次雪落之前完成了道路修复工作。",
+          "elapsedMs": 448
+        }
+      ]
+    },
+    {
+      "version": "old",
+      "run": "final-07-old",
+      "firstMs": 2174,
+      "nextEightMedianMs": 498,
+      "scrollMs": 878,
+      "readings": [
+        {
+          "source": "The library opens every morning and lends books to local readers.",
+          "translated": "图书馆每天上午开放,向当地读者借书。",
+          "elapsedMs": 2174
+        },
+        {
+          "source": "A blue bus crossed the old bridge before the rain started.",
+          "translated": "雨还没下雨,一辆蓝色巴士就越过了旧桥。",
+          "elapsedMs": 599
+        },
+        {
+          "source": "The farmer sells fresh vegetables at the market every Sunday.",
+          "translated": "农民们每周日都在市场销售新鲜蔬菜。",
+          "elapsedMs": 497
+        },
+        {
+          "source": "Our train arrived at the station just before the sun went down.",
+          "translated": "我们的火车在太阳落山前到达车站",
+          "elapsedMs": 499
+        },
+        {
+          "source": "The small museum opens its doors to visitors after breakfast.",
+          "translated": "小博物馆在早餐后向游客敞开大门。",
+          "elapsedMs": 497
+        },
+        {
+          "source": "A red bicycle was leaning against the wall beside the garden.",
+          "translated": "一辆红色自行车靠在花园旁边的墙上",
+          "elapsedMs": 464
+        },
+        {
+          "source": "We watched the children play by the lake on a sunny afternoon.",
+          "translated": "我们在一个阳光明媚的下午 看着孩子们在湖边玩耍",
+          "elapsedMs": 597
+        },
+        {
+          "source": "Please leave your books on the table near the open window.",
+          "translated": "请把书放在桌子上 窗子开着",
+          "elapsedMs": 510
+        },
+        {
+          "source": "The workers finished repairing the road before the first snow fell.",
+          "translated": "工人在第一次雪落之前完成了道路修复工作。",
+          "elapsedMs": 497
+        }
+      ]
+    },
+    {
+      "version": "new",
+      "run": "final-08-new",
+      "firstMs": 1981,
+      "nextEightMedianMs": 505.5,
+      "scrollMs": 745,
+      "readings": [
+        {
+          "source": "The library opens every morning and lends books to local readers.",
+          "translated": "图书馆每天上午开放,向当地读者借书。",
+          "elapsedMs": 1981
+        },
+        {
+          "source": "A blue bus crossed the old bridge before the rain started.",
+          "translated": "雨还没下雨,一辆蓝色巴士就越过了旧桥。",
+          "elapsedMs": 597
+        },
+        {
+          "source": "The farmer sells fresh vegetables at the market every Sunday.",
+          "translated": "农民们每周日都在市场销售新鲜蔬菜。",
+          "elapsedMs": 497
+        },
+        {
+          "source": "Our train arrived at the station just before the sun went down.",
+          "translated": "我们的火车在太阳落山前到达车站",
+          "elapsedMs": 530
+        },
+        {
+          "source": "The small museum opens its doors to visitors after breakfast.",
+          "translated": "小博物馆在早餐后向游客敞开大门。",
+          "elapsedMs": 580
+        },
+        {
+          "source": "A red bicycle was leaning against the wall beside the garden.",
+          "translated": "一辆红色自行车靠在花园旁边的墙上",
+          "elapsedMs": 464
+        },
+        {
+          "source": "We watched the children play by the lake on a sunny afternoon.",
+          "translated": "我们在一个阳光明媚的下午 看着孩子们在湖边玩耍",
+          "elapsedMs": 514
+        },
+        {
+          "source": "Please leave your books on the table near the open window.",
+          "translated": "请把书放在桌子上 窗子开着",
+          "elapsedMs": 413
+        },
+        {
+          "source": "The workers finished repairing the road before the first snow fell.",
+          "translated": "工人在第一次雪落之前完成了道路修复工作。",
+          "elapsedMs": 430
+        }
+      ]
+    },
+    {
+      "version": "old",
+      "run": "final-09-old",
+      "firstMs": 2620,
+      "nextEightMedianMs": null,
+      "scrollMs": null,
+      "readings": [
+        {
+          "source": "The library opens every morning and lends books to local readers.",
+          "translated": "图书馆每天上午开放,向当地读者借书。",
+          "elapsedMs": 2620
+        }
+      ]
+    },
+    {
+      "version": "new",
+      "run": "final-10-new",
+      "firstMs": 2186,
+      "nextEightMedianMs": null,
+      "scrollMs": null,
+      "readings": [
+        {
+          "source": "The library opens every morning and lends books to local readers.",
+          "translated": "图书馆每天上午开放,向当地读者借书。",
+          "elapsedMs": 2186
+        }
+      ]
+    },
+    {
+      "version": "new",
+      "run": "final-11-new",
+      "firstMs": 2548,
+      "nextEightMedianMs": null,
+      "scrollMs": null,
+      "readings": [
+        {
+          "source": "The library opens every morning and lends books to local readers.",
+          "translated": "图书馆每天上午开放,向当地读者借书。",
+          "elapsedMs": 2548
+        }
+      ]
+    },
+    {
+      "version": "old",
+      "run": "final-12-old",
+      "firstMs": 2505,
+      "nextEightMedianMs": null,
+      "scrollMs": null,
+      "readings": [
+        {
+          "source": "The library opens every morning and lends books to local readers.",
+          "translated": "图书馆每天上午开放,向当地读者借书。",
+          "elapsedMs": 2505
+        }
+      ]
+    },
+    {
+      "version": "old",
+      "run": "final-13-old",
+      "firstMs": 2652,
+      "nextEightMedianMs": null,
+      "scrollMs": null,
+      "readings": [
+        {
+          "source": "The library opens every morning and lends books to local readers.",
+          "translated": "图书馆每天上午开放,向当地读者借书。",
+          "elapsedMs": 2652
+        }
+      ]
+    },
+    {
+      "version": "new",
+      "run": "final-14-new",
+      "firstMs": 2610,
+      "nextEightMedianMs": null,
+      "scrollMs": null,
+      "readings": [
+        {
+          "source": "The library opens every morning and lends books to local readers.",
+          "translated": "图书馆每天上午开放,向当地读者借书。",
+          "elapsedMs": 2610
+        }
+      ]
+    },
+    {
+      "version": "new",
+      "run": "final-15-new",
+      "firstMs": 2385,
+      "nextEightMedianMs": null,
+      "scrollMs": null,
+      "readings": [
+        {
+          "source": "The library opens every morning and lends books to local readers.",
+          "translated": "图书馆每天上午开放,向当地读者借书。",
+          "elapsedMs": 2385
+        }
+      ]
+    },
+    {
+      "version": "old",
+      "run": "final-16-old",
+      "firstMs": 2202,
+      "nextEightMedianMs": null,
+      "scrollMs": null,
+      "readings": [
+        {
+          "source": "The library opens every morning and lends books to local readers.",
+          "translated": "图书馆每天上午开放,向当地读者借书。",
+          "elapsedMs": 2202
+        }
+      ]
+    }
+  ],
+  "wasmHeap": {
+    "method": "Separate instrumented browser runs, maximum WebAssembly.Memory.buffer.byteLength observed at model replies across nine pages and the scroll check. This does not measure total browser memory.",
+    "oldBytes": 444137472,
+    "newBytes": 444137472
+  },
+  "preliminaryTrials": {
+    "prepacking-only": {
+      "old": {
+        "coldSamplesMs": [
+          2474,
+          2471,
+          2636,
+          2138,
+          2054
+        ],
+        "warmMedianMs": 505.0
+      },
+      "new": {
+        "coldSamplesMs": [
+          2537,
+          2266,
+          2185,
+          2337,
+          2079
+        ],
+        "warmMedianMs": 539.5
+      }
+    },
+    "before-arena": {
+      "old": {
+        "coldSamplesMs": [
+          2316,
+          2558,
+          2280,
+          2419,
+          2561
+        ],
+        "warmMedianMs": 496.5
+      },
+      "new": {
+        "coldSamplesMs": [
+          2804,
+          1944,
+          2430,
+          2280,
+          2372
+        ],
+        "warmMedianMs": 554.0
+      }
+    }
+  }
+}

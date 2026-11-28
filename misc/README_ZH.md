@@ -6,6 +6,8 @@
 
 ## 构建并安装到 Edge
 
+从 [GitHub Releases](https://github.com/NoGod3524/TransLITEration/releases) 下载并解压 Edge 安装包。打开 `edge://extensions`，开启「开发人员模式」，选择「加载解压缩的扩展」，再选包含 `manifest.json` 的目录。发布页同时提供校验值和对应源码。
+
 按 `.nvmrc` 使用 Node.js 22.23.4，pnpm 版本由 `package.json` 固定。在含有 `package.json` 的源码根目录运行以下命令。
 
 ```sh
@@ -17,17 +19,19 @@ corepack pnpm zip:edge
 
 ## 翻译方式
 
-- **本地翻译**　从扩展弹窗下载一次中英离线语言包（239 MB），之后中英文文本可以断网翻译。设置里也可以选择自己运行的 Ollama。
-- **自带 API**　在 OpenAI 兼容服务设置中填写服务地址、自己的密钥和模型，再将其选为翻译服务。待译文本发给所选服务，费用按该服务的账号计费。TransLITEration 没有内购。
-- **视频字幕**　在有字幕轨的 YouTube 视频中打开扩展的视频控制，选择双语字幕。切到全屏也能看两行。大幅快进后，本地模型处理新句子时，中文可能稍晚于原文出现。[字幕设置](../docs/guide/video-subtitles.md)
+- **本地翻译**　从设置下载语言包。中英语言包约 239 MB，下载完成后可以断网翻译支持的文本。
+- **自带 API**　选择「自带 API」，填写 OpenAI 兼容地址、模型和所需密钥。也可填写 Ollama 等服务的 OpenAI 兼容地址。TransLITEration 没有内购。 [隐私说明](../PRIVACY.md)
+- **视频字幕**　在有字幕轨的受支持视频上打开播放器内的 TransLITEration 菜单，选择双语。字幕使用设置中选定的翻译服务。
 
 ## Edge 体积与离线速度
 
-Edge 下载包 20.98 MB，解压后 68.58 MB。用 Intel Core Ultra 7 256V、Edge 158.0.4370.33 和已下载的中英语言包测试，断网并关闭译文缓存。重启浏览器后，第一条英文短句从按下 **Alt + T** 到显示中文用了 5.38 秒，随后八条不同短句的中位数为 5.45 秒，范围为 2.30–10.41 秒。[查看原句、译文和逐句耗时](../docs/development/benchmarks/edge-offline-translation.json)
+本地 OPUS 模型使用 ONNX Runtime 的 CPU 构建。构建时用锁定版本的 Binaryen 缩小 WASM，并校验导入和导出接口。模型权重按需下载。浏览器报告滚动结束后，扩展优先安排进入视口的段落。较旧浏览器仍可通过定时触发补译。
+
+v0.1.0 的 WASM 从 12.94 MB 缩到 11.48 MB，Edge 安装包从 9.70 MB 缩到 9.64 MB。两个版本各在语言包已下载、断网且关闭译文缓存的条件下重启三次，首句中位数从 1.22 秒升到 1.37 秒，滚动补译从 635 降到 619 毫秒。九张短页的译文完全一致。 [查看逐次测量](../docs/development/benchmarks/edge-onnx-runtime-ab.json)
 
 ## 来源与许可
 
-TransLITEration 基于 [FluentRead 0.0.42](https://github.com/FluentRead/FluentRead/tree/6c7754a016890c3be13e583026ef47d69c95c836) 独立维护。2026-11-23 整理的改动包括默认启用本地翻译、在弹窗中提供本地与 API 设置入口、把网页译文改为常规字重，以及修复本地翻译时链接、术语和行内格式可能损坏的问题。网页翻译和视频字幕引擎来自 FluentRead。
+TransLITEration 基于 [FluentRead 0.0.42](https://github.com/FluentRead/FluentRead/tree/6c7754a016890c3be13e583026ef47d69c95c836) 独立维护。本版专注于网页和视频双语翻译，可使用浏览器本地模型或自带 API。网页翻译和视频字幕引擎来自 FluentRead。 [修改记录及署名](../NOTICE)
 
 源码按 [GNU GPL v3](../LICENSE) 分发，原贡献者保留相应著作权。Edge 安装包中附有完整许可和[分支修改声明](../NOTICE)。第三方组件和字体沿用各自的许可，详见[第三方声明](../public/third-party-notices/)和[字体署名](../assets/interface-fonts/NOTICE.md)。语言包单独下载。
 

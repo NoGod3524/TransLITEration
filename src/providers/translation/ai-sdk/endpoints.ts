@@ -102,7 +102,7 @@ function withoutTrailingSlash(value: string): string {
 }
 
 /** 只补全明确的 Base URL；其余路径仍视为用户指定的完整接口，不推测供应商路由。 */
-function normalizeCustomEndpoint(rawEndpoint: string, label: string): string {
+export function normalizeCustomEndpoint(rawEndpoint: string, label: string): string {
     const url = parseAbsoluteEndpoint(rawEndpoint, label);
     const path = url.pathname.replace(/\/+$/, '');
     if (!path) url.pathname = '/v1/chat/completions';

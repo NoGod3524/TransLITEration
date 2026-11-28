@@ -14,6 +14,7 @@ import sentenceLearningStyles from '../ui/videoSentenceLearning.css?inline';
 import {hasDistinctTranslation} from '@/src/core/translation/result';
 import {hasUiLanguageBundle, type UiLanguage} from '@/src/core/i18n';
 import browser from 'webextension-polyfill';
+import litePlayerIcon from '@/assets/brand/transliteration-player.png?inline';
 import {sendVideoSubtitleRequest} from './backgroundClient';
 import {sendRuntimeMessage} from '@/src/platform/browser/runtimeMessages';
 import {
@@ -132,7 +133,7 @@ export function mountVideoSubtitleTranslation(): () => void {
     patch: patch => { void requestConfigPatch(patch, sendRuntimeMessage).catch(() => undefined); },
     label: text => localizeVideoUiText(text, getVideoUiLanguage(config.uiLanguage)),
     download: (srt, language) => downloadSubtitleSrt(srt, language),
-    iconUrl: browser.runtime.getURL('icon/128.png'),
+    iconUrl: import.meta.env.TRANSLITERATION_LITE ? litePlayerIcon : browser.runtime.getURL('icon/128.png'),
     openSettings: () => { void sendRuntimeMessage({type: 'openOptionsPage', section: 'settings-video'}).catch(() => undefined); },
   });
   // X 是 SPA：内容脚本可能先在 /home 加载，之后才无刷新进入 /status。
@@ -1256,7 +1257,7 @@ export function mountVideoSubtitleTranslation(): () => void {
     button.title = initialLabel;
     const icon = document.createElement('img');
     icon.className = 'fluent-read-video-subtitle-button-icon';
-    icon.src = browser.runtime.getURL('icon/128.png');
+    icon.src = import.meta.env.TRANSLITERATION_LITE ? litePlayerIcon : browser.runtime.getURL('icon/128.png');
     icon.alt = '';
     icon.setAttribute('aria-hidden', 'true');
     button.appendChild(icon);

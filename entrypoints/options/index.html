@@ -1,24 +1,54 @@
 <!doctype html>
-<!--
-  @file entrypoints/options/index.html
-  文件职责：提供 FluentRead 设置页的最小 HTML 外壳。
-  主要内容：声明中文、独立标签页元数据、响应式视口、#app 挂载点和 main.ts，并为尚未挂载时的安全恢复提示提供独立样式。
-  模块边界：不保存配置或内联页面逻辑，设置交互由 Vue 应用和后台消息协议负责。
--->
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="manifest.open_in_tab" content="true" />
-    <title>TransLITEration · 设置</title>
-    <style>
-      #app > .popup-startup-recovery { max-width: 32rem; margin: 4rem auto; padding: 1.5rem; color: CanvasText; background: Canvas; font: 1rem/1.6 system-ui, sans-serif; }
-      #app > .popup-startup-recovery p { margin: 0.75rem 0; }
-      #app > .popup-startup-recovery button { padding: 0.5rem 1rem; font: inherit; cursor: pointer; }
-    </style>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="./main.ts"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="manifest.open_in_tab" content="true">
+  <title>TransLITEration</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <header><img src="/icon/48.png" alt="" width="32" height="32"><h1>TransLITEration</h1></header>
+    <form id="preferences">
+      <fieldset disabled>
+        <legend data-en="Translation">翻译</legend>
+        <label><span data-en="Provider">翻译服务</span>
+          <select id="provider">
+            <option value="localTranslation" data-en="On-device model">本地模型</option>
+            <option value="openai" data-en="My API">自带 API</option>
+          </select>
+        </label>
+        <label><span data-en="Source language">原文语言</span><select id="source"></select></label>
+        <label><span data-en="Target language">译文语言</span><select id="target"></select></label>
+        <label class="check"><input id="video" type="checkbox"><span data-en="Bilingual video subtitles">视频双语字幕</span></label>
+      </fieldset>
+      <fieldset id="local-settings" disabled>
+        <legend data-en="On-device model">本地模型</legend>
+        <label><span data-en="Model">模型</span><select id="local-model"></select></label>
+        <div id="model-state" role="status"></div>
+        <div class="actions">
+          <button id="download" type="button" data-en="Download / Resume">下载或继续</button>
+          <button id="pause" type="button" data-en="Pause">暂停</button>
+          <button id="remove" type="button" data-en="Delete">删除模型</button>
+        </div>
+        <p data-en="The model is downloaded once and runs inside the browser.">模型只需下载一次，之后可在浏览器中离线翻译。</p>
+        <a id="model-source" target="_blank" rel="noopener noreferrer" data-en="Model source and license">模型来源和许可</a>
+      </fieldset>
+      <fieldset id="api-settings" disabled hidden>
+        <legend data-en="OpenAI-compatible API">OpenAI 兼容 API</legend>
+        <label><span data-en="API URL">接口地址</span><input id="endpoint" type="url" placeholder="https://api.example.com/v1" spellcheck="false"></label>
+        <label><span data-en="Model ID">模型名称</span><input id="api-model" spellcheck="false"></label>
+        <label><span data-en="API key (optional)">API Key（可选）</span><input id="api-key" type="password" autocomplete="off" spellcheck="false"></label>
+        <p data-en="When selected, text and credentials go to the API you configure.">选用此服务时，待译内容和密钥会发往你配置的接口。</p>
+      </fieldset>
+      <div class="actions">
+        <button id="save" type="submit" disabled data-en="Save">保存设置</button>
+        <output id="result" role="status"></output>
+      </div>
+    </form>
+    <p><a href="/LICENSE" data-en="GPL-3.0 license">GPL-3.0 许可</a> · <a href="/NOTICE" data-en="Upstream attribution">上游致谢</a></p>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
 </html>

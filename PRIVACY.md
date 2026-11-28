@@ -1,12 +1,15 @@
-# FluentRead privacy policy
+# TransLITEration 隐私说明 · Privacy Policy
 
-FluentRead is an open-source browser extension for bilingual translation and reading assistance. The complete policy is maintained with the user documentation:
+## 简体中文
 
-- [English policy in this repository](./docs/en/guide/privacy.md) · [Published website](https://read.thinkstu.com/en/guide/privacy)
-- [简体中文隐私政策](./docs/guide/privacy.md) · [官网版本](https://read.thinkstu.com/guide/privacy)
+- **本地翻译。** 网页正文和字幕在浏览器中处理。首次下载模型时，扩展向模型仓库或镜像请求已固定版本的模型文件。此请求无需发送待译文字。
+- **自带 API。** 选择自带 API 后，扩展会将待译正文或字幕、翻译所需的上下文及 API 凭据发送给你在设置中填写的服务。视频翻译开启时，字幕可以随播放自动翻译。该服务的数据保留和计费由服务提供方管理。
+- **浏览器存储。** 翻译设置、API 凭据、译文缓存和本地模型保存在该浏览器的扩展存储中。可在设置中删除模型或清空 API Key，也可通过浏览器清理扩展数据。
+- **网页访问。** 扩展需要在支持的网站上读取要翻译的文本，并把双语译文显示在页面或播放器中。浏览器的站点访问设置可限制扩展运行的范围。
 
-The policy explains translation requests, service credentials, local records and retention, optional Google Drive configuration sync, public-passphrase encryption limitations, and how to revoke access or delete data. The Google Drive feature is currently in Chrome testing; this document does not imply that all store versions include it. GitHub Pages publishes the website from `docs` through the documentation deployment workflow.
+## English
 
-FluentRead's use of information received from Google APIs adheres to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including applicable Limited Use requirements. Google data is used for configuration sync and restoration, not advertising, general-purpose AI training, or unrelated content generation.
-
-For privacy or deletion questions, contact the maintainers through [GitHub Issues](https://github.com/FluentRead/FluentRead/issues) or [email](mailto:a1914493943@gmail.com). Do not post credentials or private content in public reports.
+- **On-device translation.** The browser processes webpage text and subtitles locally. The first model download requests pinned model files from the model repository or mirror. These requests do not include text to translate.
+- **Your own API.** When you select your own API, the extension sends the text or subtitle cues, translation context and API credentials to the endpoint you entered. With video translation enabled, captions may translate automatically during playback. The provider determines its retention and billing.
+- **Browser storage.** Settings, API credentials, cached translations and model files stay in the browser's extension storage. You can delete models or clear the API key in settings, or remove extension data using the browser.
+- **Site access.** The extension needs to read the text you want translated and display the bilingual result on the page or in the player. Use the browser's site access controls to limit where the extension runs.

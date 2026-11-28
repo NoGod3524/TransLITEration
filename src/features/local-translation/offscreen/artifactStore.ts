@@ -2,7 +2,7 @@
  * @file src/features/local-translation/offscreen/artifactStore.ts
  *
  * 文件职责：保存本地翻译模型的分块文件并执行可恢复的多源下载。
- * 主要内容：固定版本与 SHA-256 校验、流式写入、Range 续传、来源回退和离线读取，下载内存有明确上限；拒绝响应立即释放未读正文，清理不阻塞镜像回退。
+ * 主要内容：固定版本与 SHA-256 校验、流式写入、Range 续传、来源回退；从缓存键恢复进度，分批读取已校验的离线文件，并让 Transformers.js 按 Blob 一次读入模型字节。
  * 模块边界：只操作专属 Cache Storage，不保存页面状态、不初始化推理引擎，也不向下载源发送翻译文本。
  */
 import {huggingFaceDownloadOrigins} from '@/src/platform/http/modelDownloads';
@@ -20,6 +20,7 @@ export interface TranslationArtifact {
 }
 export const LOCAL_MODEL_CACHE = 'fluent-read-local-models-v2';
 export const MODEL_CHUNK_SIZE = 4 * 1024 * 1024;
+const MODEL_CHUNK_READ_BATCH = 4;
 const OFFICIAL_ORIGIN = 'https://huggingface.co';
 const metadata = frozenArtifacts as Record<string, {revision: string; files: Omit<TranslationArtifact, 'repo' | 'revision'>[]}>;
 
@@ -43,6 +44,13 @@ function abortIfNeeded(signal?: AbortSignal): void {
     if (signal?.aborted) throw new DOMException('Download paused', 'AbortError');
 }
 
+function hasAllChunks(file: TranslationArtifact, keys: ReadonlySet<string>): boolean {
+    for (let index = 0; index < Math.ceil(file.size / MODEL_CHUNK_SIZE); index++) {
+        if (!keys.has(chunkKey(file, index))) return false;
+    }
+    return true;
+}
+
 /** 收据只能证明写入时校验成功；分块后来被清理时必须重新下载。 */
 export async function artifactComplete(file: TranslationArtifact): Promise<boolean> {
     const cache = await caches.open(LOCAL_MODEL_CACHE);
@@ -51,22 +59,28 @@ export async function artifactComplete(file: TranslationArtifact): Promise<boole
     cancelUnreadResponseBody(receipt);
     // 单次列举该文件的分块键，不读模型内容，也不遍历其他模型。
     const keys = new Set((await cache.keys(artifactUrl(file), {ignoreSearch: true})).map(request => request.url));
-    for (let index = 0; index < Math.ceil(file.size / MODEL_CHUNK_SIZE); index++) {
-        if (!keys.has(chunkKey(file, index))) return false;
-    }
-    return true;
+    return hasAllChunks(file, keys);
 }
 
-export async function artifactDownloadedBytes(file: TranslationArtifact): Promise<number> {
-    const cache = await caches.open(LOCAL_MODEL_CACHE);
+export async function artifactDownloadedBytes(file: TranslationArtifact, openedCache?: Cache): Promise<number> {
+    const cache = openedCache ?? await caches.open(LOCAL_MODEL_CACHE);
     let bytes = 0;
     for (let index = 0; bytes < file.size; index++) {
         const part = await cache.match(chunkKey(file, index));
-        const size = Number(part?.headers.get('Content-Length'));
-        if (!part || size !== Math.min(MODEL_CHUNK_SIZE, file.size - bytes)) break;
+        if (!part) break;
+        const size = Number(part.headers.get('Content-Length'));
+        cancelUnreadResponseBody(part);
+        if (size !== Math.min(MODEL_CHUNK_SIZE, file.size - bytes)) break;
         bytes += size;
     }
     return bytes;
+}
+
+/** 完整文件与未下载文件可直接按键检查，只有可续传的分块需要再读长度。 */
+export async function readTranslationArtifactProgress(file: TranslationArtifact, cache: Cache, keys: ReadonlySet<string>) {
+    if (keys.has(receiptKey(file)) && hasAllChunks(file, keys)) return {complete: true, downloadedBytes: file.size};
+    const downloadedBytes = keys.has(chunkKey(file, 0)) ? await artifactDownloadedBytes(file, cache) : 0;
+    return {complete: false, downloadedBytes};
 }
 
 /** 撤销单文件收据但保留全部分块，供显式重试重新计算哈希。 */
@@ -83,18 +97,31 @@ export async function removeTranslationArtifact(file: TranslationArtifact): Prom
     }
 }
 
-/** Reconstruct a file from disk-backed blobs, avoiding a model-sized JS buffer. */
-export async function translationArtifactBlob(file: TranslationArtifact): Promise<Blob> {
+/** 一次检查收据，按索引分批读磁盘 Blob，组装阶段不创建模型大小的 JS 缓冲。 */
+async function readVerifiedArtifactBlob(file: TranslationArtifact): Promise<Blob | undefined> {
     const cache = await caches.open(LOCAL_MODEL_CACHE);
-    if (!await cache.match(receiptKey(file))) throw new Error('LOCAL_TRANSLATION_NOT_DOWNLOADED');
+    const receipt = await cache.match(receiptKey(file));
+    if (!receipt) return undefined;
+    cancelUnreadResponseBody(receipt);
     const parts: Blob[] = [];
-    for (let index = 0; index < Math.ceil(file.size / MODEL_CHUNK_SIZE); index++) {
-        const part = await cache.match(chunkKey(file, index));
-        if (!part) throw new Error('LOCAL_TRANSLATION_NOT_DOWNLOADED');
-        parts.push(await part.blob());
+    const chunkCount = Math.ceil(file.size / MODEL_CHUNK_SIZE);
+    for (let first = 0; first < chunkCount; first += MODEL_CHUNK_READ_BATCH) {
+        const count = Math.min(MODEL_CHUNK_READ_BATCH, chunkCount - first);
+        const batch = await Promise.all(Array.from({length: count}, async (_, offset) => {
+            const part = await cache.match(chunkKey(file, first + offset));
+            if (!part) throw new Error('LOCAL_TRANSLATION_NOT_DOWNLOADED');
+            return part.blob();
+        }));
+        parts.push(...batch);
     }
     const blob = new Blob(parts, {type: file.path.endsWith('.json') ? 'application/json' : 'application/octet-stream'});
     if (blob.size !== file.size) throw new Error('LOCAL_TRANSLATION_INTEGRITY');
+    return blob;
+}
+
+export async function translationArtifactBlob(file: TranslationArtifact): Promise<Blob> {
+    const blob = await readVerifiedArtifactBlob(file);
+    if (!blob) throw new Error('LOCAL_TRANSLATION_NOT_DOWNLOADED');
     return blob;
 }
 
@@ -104,14 +131,16 @@ export async function matchTranslationArtifact(request: string | Request): Promi
     for (const [repo, entry] of Object.entries(metadata)) {
         const file = entry.files.find((file) => key === artifactUrl({...file, repo, revision: entry.revision}));
         if (file) {
-            const artifact = {...file, repo, revision: entry.revision};
-            if (!await artifactComplete(artifact)) {
-                const cache = await caches.open(LOCAL_MODEL_CACHE);
-                const receipt = await cache.match(receiptKey(artifact));
-                if (receipt) { cancelUnreadResponseBody(receipt); throw new Error('LOCAL_TRANSLATION_NOT_DOWNLOADED'); }
-                return undefined;
-            }
-            return new Response(await translationArtifactBlob(artifact), {headers: {'Content-Length': String(file.size)}});
+            const blob = await readVerifiedArtifactBlob({...file, repo, revision: entry.revision});
+            if (!blob) return undefined;
+            const response = new Response(blob, {headers: {'Content-Length': String(file.size)}});
+            // Transformers.js 按整文件读取。直接从已知大小的 Blob 取字节，并保持响应体只能消费一次。
+            response.arrayBuffer = () => {
+                if (response.bodyUsed || response.body!.locked) return Response.prototype.arrayBuffer.call(response);
+                cancelUnreadResponseBody(response);
+                return blob.arrayBuffer();
+            };
+            return response;
         }
     }
     return undefined;

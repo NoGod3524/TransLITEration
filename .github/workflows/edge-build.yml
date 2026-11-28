@@ -1,0 +1,37 @@
+name: Verify Edge extension
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  edge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      FLUENTREAD_DISABLE_BROWSER_RUNNER: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm exec wxt prepare
+      - run: pnpm test:audit
+      - run: pnpm exec vitest run tests/fullPageSession.test.ts tests/fullPageVisibilityScheduling.test.ts tests/viewportStability.test.ts tests/localTranslationWorker.test.ts tests/localTranslationArtifacts.test.ts
+      - run: pnpm zip:edge
+      - uses: actions/upload-artifact@v6
+        with:
+          name: TransLITEration-Edge
+          path: .output/*-edge.zip
+          if-no-files-found: error

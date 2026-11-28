@@ -2,7 +2,7 @@
  * @file src/features/local-translation/offscreen/downloads.ts
  *
  * 文件职责：持有独立于设置页和后台 Service Worker 生命周期的模型下载任务。
- * 主要内容：串行排队、即时任务回执、限频进度、磁盘恢复、暂停和删除互斥；重开页面仅订阅已有状态。
+ * 主要内容：串行排队、即时任务回执、限频进度、从单次缓存键扫描恢复磁盘状态、暂停和删除互斥。
  * 模块边界：模型文件读写交给 artifactStore，旧缓存交给 modelCache，推理释放和状态通知由应用组合根注入。
  */
 import {
@@ -11,7 +11,7 @@ import {
 } from '@/src/core/config/localTranslation';
 import {
     LOCAL_MODEL_CACHE, artifactComplete, artifactDownloadedBytes, downloadTranslationArtifact,
-    getTranslationArtifacts, invalidateTranslationArtifactReceipt, removeTranslationArtifact,
+    getTranslationArtifacts, invalidateTranslationArtifactReceipt, readTranslationArtifactProgress, removeTranslationArtifact,
 } from './artifactStore';
 import {isLocalTranslationModelCached, removeLocalTranslationModelFiles} from './modelCache';
 import {supportsHunyuanTranslation} from '@/src/platform/browser/localTranslationSupport';
@@ -54,14 +54,15 @@ export function createLocalTranslationDownloadManager(dependencies: LocalTransla
             const cache = await caches.open(LOCAL_MODEL_CACHE);
             const response = await cache.match(STATE_URL);
             const saved = await response?.json().catch(() => undefined) as {version: 2; tasks: StoredDownloadState[]} | undefined;
+            const keys = new Set((await cache.keys()).map(request => request.url));
             for (const model of LOCAL_TRANSLATION_MODELS) {
                 const artifacts = getTranslationArtifacts(model.value);
                 let downloadedBytes = 0;
                 let complete = artifacts.length > 0;
                 for (const file of artifacts) {
-                    const verified = await artifactComplete(file);
-                    downloadedBytes += verified ? file.size : await artifactDownloadedBytes(file);
-                    complete &&= verified;
+                    const progress = await readTranslationArtifactProgress(file, cache, keys);
+                    downloadedBytes += progress.downloadedBytes;
+                    complete &&= progress.complete;
                 }
                 if (model.legacy) {
                     complete = await isLocalTranslationModelCached(model.value);

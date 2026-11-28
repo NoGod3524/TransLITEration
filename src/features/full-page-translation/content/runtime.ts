@@ -6,6 +6,7 @@
  * 动态保护：按钮标签属性变化重判来源，类型或提交名称失去资格时立即恢复和取消旧请求；合成段 loading 来源复验在惰性文档中复制子节点，只比较 HTML 并保留真实节点身份；独立扫描根按各自冷却就绪执行，新增就绪根可提前唤醒等待，扫描与选择均遵守时间片。
  * 多段准备：AI 多段开启时为一批相邻候选保留最小准备容量，实际网络请求并发继续由 client 队列和后台调度器约束。
  * 诊断接线：仅当前全文会话的真实失败进入共享分类器；成功、恢复和换路由清除，完整根扫描没有任何候选时提示无正文，目标语预检和离屏等待不影响候选存在证据。
+ * 本地翻译先提交视口内正文，标签页标题等到首段提交或当前没有可派发的正文时才入队。
  */
 import {resetPageDiscourseContext} from '@/src/services/translation/context/pageDiscourse';
 import {cloneTranslationElementInert} from '@/src/core/translation/inertClone';
@@ -20,6 +21,7 @@ import {insertFailedTip} from '@/src/features/full-page-translation/ui/translati
 import {scheduleTranslationLoadingIndicator} from './loadingIndicator';
 import {syncModalTranslationHint} from '../ui/modalProgressHint';
 import { styles } from "@/src/core/config/constants";
+import {LOCAL_TRANSLATION_SERVICE_ID} from '@/src/core/config/localTranslation';
 import {
     extractTranslationText,
     extractTranslationTextFromNodes,
@@ -183,6 +185,8 @@ const hoverRemountDispatch = createHoverRemountDispatch({
     warn: error => console.warn('[FluentRead] hover translation failed:', error),
 });
 let fullPageSession: FullPageSession | null = null;
+// 本地 Worker 串行推理；标题等待首次可见性通知，避免在正文进入队列前占用 Worker。
+const deferredLocalTitleAnchors = new WeakMap<FullPageSession, Set<HTMLElement>>();
 // 只记录当前路由是否真实发现过候选；目标语言预检和离屏调度均不能把正文误判为空。
 const sessionsWithDiscoveredContent = new WeakSet<FullPageSession>();
 type FullPageFailureDiagnostic = {diagnostic: Diagnostic; state: TranslationState; retryAt?: number};
@@ -523,6 +527,7 @@ function removeCandidateObservation(session: FullPageSession, key: Node): void {
     if (observed?.size === 0) {
         session.observedCandidates.delete(anchor);
         session.observer.unobserve(anchor);
+        if (deferredLocalTitleAnchors.get(session)?.delete(anchor)) scheduleFullPageDrain(session);
     }
 }
 
@@ -662,6 +667,7 @@ function refreshCandidateVisibilityBinding(
     if (!observed) {
         observed = new Map();
         session.observedCandidates.set(nextAnchor, observed);
+        deferredLocalTitleAnchors.get(session)?.add(nextAnchor);
     }
     observed.set(key, candidate);
     session.candidateAnchors.set(key, nextAnchor);
@@ -1041,8 +1047,12 @@ function finalizeFullPageCandidate(
     if (outcome.retryRoot?.isConnected) enqueueFullPageRescan(session, outcome.retryRoot);
 }
 
-function scheduleFullPageDrain(session: FullPageSession): void {
-    if (!session.active || session.flushTimer !== null) return;
+function scheduleFullPageDrain(session: FullPageSession, viewportSettled = false): void {
+    if (!session.active) return;
+    if (session.flushTimer !== null) {
+        if (!viewportSettled) return;
+        window.clearTimeout(session.flushTimer);
+    }
     session.flushTimer = window.setTimeout(() => {
         session.flushTimer = null;
         drainFullPage(session);
@@ -1059,6 +1069,12 @@ function refreshFullPageModal(session: FullPageSession): void {
         publish: () => scheduleFullPageProgressPublish(session),
         drain: () => scheduleFullPageDrain(session),
     });
+}
+
+function startDeferredLocalTitle(session: FullPageSession): void {
+    if (session.active && fullPageSession === session && deferredLocalTitleAnchors.delete(session)) {
+        startFullPageTitleTranslation(session.translationConfig);
+    }
 }
 
 function drainFullPage(session: FullPageSession): void {
@@ -1091,7 +1107,10 @@ function drainFullPage(session: FullPageSession): void {
         else session.foregroundDispatchesSinceBackground += 1;
         void translateTarget(candidate, session.translationConfig.displayMode, !forceFailedRequest, session, undefined, forceFailedRequest)
             .then(
-                (outcome) => finalizeFullPageCandidate(session, candidate, outcome),
+                (outcome) => {
+                    finalizeFullPageCandidate(session, candidate, outcome);
+                    if (priority.band === 'visible' && outcome.status === 'committed') startDeferredLocalTitle(session);
+                },
                 (error) => {
                     // 意外 runtime 异常保留原有终止行为；provider 失败会由
                     // translateTarget 显式表示，并在到达此处前渲染重试 UI。
@@ -1119,6 +1138,11 @@ function drainFullPage(session: FullPageSession): void {
     }
     session.draining = false;
     if (needsAnotherSlice) scheduleFullPageDrain(session);
+    // 无正文、只有离屏候选或可见内容无需翻译时，初次发现及观察完成即可翻译标题。
+    if (deferredLocalTitleAnchors.get(session)?.size === 0
+        && !session.activeDiscovery && !session.dirtyRoots.size && !session.pending.size && !session.inFlightCandidates.size) {
+        startDeferredLocalTitle(session);
+    }
     scheduleFullPageProgressPublish(session);
 }
 
@@ -1989,6 +2013,7 @@ function createFullPageSession(
         if (!session.active || fullPageSession !== session) return;
         for (const entry of entries) {
             const node = entry.target as HTMLElement;
+            deferredLocalTitleAnchors.get(session)?.delete(node);
             const candidates = session.observedCandidates.get(node);
             if (!candidates) continue;
             if (entry.isIntersecting) session.visibleCandidateAnchors.add(node);
@@ -2021,7 +2046,7 @@ function createFullPageSession(
                 scheduleMutationRescan(session, 0);
             }
         },
-        afterIdle: () => scheduleFullPageDrain(session),
+        afterIdle: () => scheduleFullPageDrain(session, true),
     });
 
     session = createFullPageSessionState({root,
@@ -2044,6 +2069,7 @@ function stopFullPageSession(): void {
     const session = fullPageSession;
     if (!session) return;
     fullPageSession = null;
+    deferredLocalTitleAnchors.delete(session);
     session.dispose();
 }
 export function invalidateFullPageTranslationSessionCache(): void { if (fullPageSession?.active) invalidateFullPageRequestSessionCache(fullPageSession); }
@@ -2115,7 +2141,10 @@ export function autoTranslateEnglishPage(invocation: PageTranslationInvocation =
     fullPageSession = session;
     // 标题不在正文候选范围内（<head> 属硬裁剪标签），单独随会话翻译并跟随 SPA 改写；
     // 高级设置可关闭，关闭后标签页保持原标题。
-    if (config.pageTitleTranslationEnabled !== false) startFullPageTitleTranslation(session.translationConfig);
+    if (config.pageTitleTranslationEnabled !== false) {
+        if (session.translationConfig.service === LOCAL_TRANSLATION_SERVICE_ID) deferredLocalTitleAnchors.set(session, new Set());
+        else startFullPageTitleTranslation(session.translationConfig);
+    }
     document.addEventListener('fluentread-open-shadow-root', (event) => {
         if (!session.active || fullPageSession !== session) return;
         const host = isElementNode(event.target as Node) ? event.target as Element : null;
@@ -2125,12 +2154,15 @@ export function autoTranslateEnglishPage(invocation: PageTranslationInvocation =
         enqueueFullPageRescan(session, shadowRoot);
         refreshFullPageModal(session);
     }, {capture: true, signal: session.shadowEventController.signal});
-    document.addEventListener('scroll', () => noteFullPageScroll(session, () => session.active && fullPageSession === session,
-        () => {session.scrollController.note(); scheduleFullPageDrain(session);}), {
+    document.addEventListener('scroll', event => noteFullPageScroll(session, () => session.active && fullPageSession === session,
+        () => {session.scrollController.note(event.target); scheduleFullPageDrain(session);}), {
         capture: true,
         passive: true,
         signal: session.shadowEventController.signal,
     });
+    document.addEventListener('scrollend', event => {
+        if (event.isTrusted) session.scrollController.finish(event.target);
+    }, {capture: true, passive: true, signal: session.shadowEventController.signal});
     const refreshModal = () => {
         if (!session.active || fullPageSession !== session) return;
         session.modalDirty = true;

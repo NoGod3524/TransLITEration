@@ -1744,6 +1744,13 @@ export function normalizeConfig(value: unknown): Config {
     normalized.enableAIMultiSegment = source.enableAIMultiSegment === true;
     normalized.aiMultiSegmentMaxSegments = normalizeAiMultiSegmentMaxSegments(source.aiMultiSegmentMaxSegments);
     normalized.aiMultiSegmentMaxCharacters = normalizeAiMultiSegmentMaxCharacters(source.aiMultiSegmentMaxCharacters);
+    if (import.meta.env.TRANSLITERATION_LITE) {
+        if (normalized.service !== services.openai) normalized.service = services.localTranslation;
+        if (normalized.videoService !== services.openai && normalized.videoService !== services.localTranslation) {
+            normalized.videoService = '';
+        }
+        normalized.videoMeetingAutoEnabled = false;
+    }
     return normalized;
 }
 

@@ -9,7 +9,7 @@ import {lstat, readFile, readdir} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import JSZip from 'jszip';
-import {verifyFrameUiStyles, verifyLocalizedExtensionMetadata} from '../testing/verify-extension-manifests.mjs';
+import {verifyLocalizedExtensionMetadata} from '../testing/verify-extension-manifests.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const marker = '__FLUENTREAD_BROWSER_CAPABILITY_BUILD__:edge:mv3__';
@@ -102,9 +102,22 @@ export async function verifyEdgeBuild({directory = path.join(root, '.output/edge
   assert(files.includes(manifest.background.service_worker), 'Edge 产物缺少清单声明的后台脚本');
   verifyEdgeBackground(await readFile(path.join(directory, manifest.background.service_worker), 'utf8'));
   const locales = await verifyLocalizedExtensionMetadata(directory, manifest);
-  const scripts = Object.fromEntries(await Promise.all(files.filter(file => file.startsWith('content-scripts/') && file.endsWith('.js'))
-    .map(async file => [file, await readFile(path.join(directory, file), 'utf8')])));
-  verifyFrameUiStyles(manifest, files, scripts, 'Edge');
+  for (const name of ['content', 'youtubeEmbed']) {
+    const js = `content-scripts/${name}.js`;
+    const css = `content-scripts/${name}.css`;
+    const entries = manifest.content_scripts.filter(entry => entry.js?.includes(js));
+    assert(entries.length === 1 && entries[0].run_at === 'document_start' && !entries[0].css?.length,
+      `Edge ${name} 内容脚本的注入时机或样式加载范围不正确`);
+    assert(files.includes(js) && files.includes(css), `Edge 缺少 ${name} 网页样式或脚本`);
+    const rules = manifest.web_accessible_resources.filter(rule => rule.resources?.includes(css));
+    const origins = entries[0].matches.map(match => match.replace(/^(.*:\/\/[^/]+)\/.*$/u, '$1/*'));
+    assert(rules.length === 1 && rules[0].use_dynamic_url === false
+      && JSON.stringify(rules[0].matches) === JSON.stringify(origins), `Edge ${name} 样式公开范围不正确`);
+  }
+  assert.deepEqual([...manifest.permissions].sort(), ['offscreen', 'storage', 'unlimitedStorage']);
+  assert(files.includes('fluent-read-ai/ort-wasm-simd-threaded.wasm') && files.includes('localTranslationWorker.js'));
+  assert(!files.some(file => /^(?:document\.html|selection\.html|sidepanel\.html|fluent-read-ocr\/|fluent-read-manga\/|pdfjs\/)/u.test(file)),
+    'Edge 构建含有已移除的独立功能');
   assert((await lstat(archive)).isFile(), 'Edge ZIP 必须是普通文件，不能为符号链接');
   const result = await verifyEdgeArchive(await readFile(archive), directory, manifest);
   return {verified: true, target: 'edge-mv3', version, locales, archive: path.basename(archive), ...result};

@@ -1,0 +1,50 @@
+{
+  "method": "Same host and nine static pages plus a scroll article. Separate disposable headless Edge profiles use copies of the same verified cached model pack without cached background service workers. Each version restarted Edge three times, translating offline without the translation cache. Scroll is timed from jumping to an initially unseen paragraph until rendering. Each run tests restoring original content.",
+  "matchingShortTranslations": 9,
+  "runtimeWasmBytes": {
+    "baseline": 12942611,
+    "v0.1.0": 11480105
+  },
+  "runOrder": [
+    "baseline",
+    "v0.1.0",
+    "v0.1.0",
+    "baseline",
+    "baseline",
+    "v0.1.0"
+  ],
+  "baseline": {
+    "coldSamplesMs": [
+      1492,
+      1222,
+      1180
+    ],
+    "coldMedianMs": 1222,
+    "scrollSamplesMs": [
+      635,
+      652,
+      599
+    ],
+    "scrollMedianMs": 635,
+    "warmMedianMs": 380.0,
+    "archiveBytes": 9697319,
+    "unpackedBytes": 34077842
+  },
+  "v0.1.0": {
+    "coldSamplesMs": [
+      1472,
+      1373,
+      1113
+    ],
+    "coldMedianMs": 1373,
+    "scrollSamplesMs": [
+      632,
+      619,
+      616
+    ],
+    "scrollMedianMs": 619,
+    "warmMedianMs": 373.0,
+    "archiveBytes": 9642709,
+    "unpackedBytes": 32615583
+  }
+}

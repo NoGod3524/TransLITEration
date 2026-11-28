@@ -4,6 +4,6 @@
  * 主要内容：调用 startOffscreenApp 注册图片处理、浏览器内置翻译和 TTS 播放消息。
  * 模块边界：入口本身不持有媒体资源或消息协议，能力探测、路由与释放由 src/app/offscreen 负责。
  */
-import {startOffscreenApp} from '@/src/app/offscreen/runtime';
+import {startLiteOffscreenApp} from '@/src/app/offscreen/liteRuntime';
 
-startOffscreenApp();
+startLiteOffscreenApp();

@@ -15,6 +15,10 @@ vi.mock('@/src/features/local-translation/offscreen/artifactStore', () => ({
     ? [{repo: model, path: 'weights', size: 12, revision: 'fixed', sha256: 'hash'}] : [],
   artifactComplete: (file: {repo: string}) => fake.check(file),
   artifactDownloadedBytes: async (file: {repo: string}) => fake.bytes.get(file.repo) || 0,
+  readTranslationArtifactProgress: async (file: {repo: string; size: number}) => {
+    const complete = await fake.check(file);
+    return {complete, downloadedBytes: complete ? file.size : fake.bytes.get(file.repo) || 0};
+  },
   downloadTranslationArtifact: (...args: any[]) => fake.download(...args),
   removeTranslationArtifact: (...args: any[]) => fake.remove(...args),
   invalidateTranslationArtifactReceipt: (...args: any[]) => fake.invalidate(...args),
@@ -34,6 +38,7 @@ beforeEach(() => {
   vi.stubGlobal('navigator', {storage: {estimate: async () => ({quota: 10_000_000_000, usage: 0})}});
   vi.stubGlobal('caches', {open: async () => ({
     match: async (key: string) => entries.get(key)?.clone(),
+    keys: async () => [],
     put: async (key: string, value: Response) => { entries.set(key, value.clone()); },
   })});
   fake.download.mockReset().mockImplementation((file, signal: AbortSignal, progress) => new Promise<void>((resolve, reject) => {

@@ -1,0 +1,618 @@
+{
+  "method": "Same host and nine static pages plus a scroll article. Separate disposable headless Edge profiles use copies of the same verified cached model pack without cached background service workers. Each version restarted Edge three times, translating offline without the translation cache. Scroll is timed from jumping to an initially unseen paragraph until rendering. Each run tests restoring original content.",
+  "matchingShortTranslations": 9,
+  "results": {
+    "old": {
+      "coldSamplesMs": [
+        2662,
+        1313,
+        1546
+      ],
+      "coldMedianMs": 1546,
+      "scrollSamplesMs": [
+        589,
+        571,
+        733
+      ],
+      "scrollMedianMs": 589,
+      "warmMedianMs": 374.0,
+      "archiveBytes": 21606854,
+      "unpackedBytes": 68577986
+    },
+    "lite": {
+      "coldSamplesMs": [
+        1490,
+        1335,
+        1233
+      ],
+      "coldMedianMs": 1335,
+      "scrollSamplesMs": [
+        539,
+        538,
+        764
+      ],
+      "scrollMedianMs": 539,
+      "warmMedianMs": 390.0,
+      "archiveBytes": 9697319,
+      "unpackedBytes": 34077842
+    }
+  },
+  "order": [
+    "old",
+    "lite",
+    "lite",
+    "old",
+    "old",
+    "lite"
+  ],
+  "runs": {
+    "old": [
+      {
+        "model": "fluentread/opus-zh-en",
+        "modelState": "ready",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh-CN",
+        "cache": false,
+        "method": "Edge Alt+T to visible Chinese on a fresh static page per sentence. Browser offline during every translation; translation cache off; the installed model remains warm. Cold trial follows browser restart. Both runs wait for the translated title before restoring the original.",
+        "diagnostics": [],
+        "readings": [
+          {
+            "source": "The library opens every morning and lends books to local readers.",
+            "elapsedMs": 2662,
+            "translated": "图书馆每天上午开放,向当地读者借书。",
+            "pressedAt": 1795835536474.2,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "A blue bus crossed the old bridge before the rain started.",
+            "elapsedMs": 399,
+            "translated": "雨还没下雨,一辆蓝色巴士就越过了旧桥。",
+            "pressedAt": 1795835539705.5,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "The farmer sells fresh vegetables at the market every Sunday.",
+            "elapsedMs": 330,
+            "translated": "农民们每周日都在市场销售新鲜蔬菜。",
+            "pressedAt": 1795835540555.3,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "Our train arrived at the station just before the sun went down.",
+            "elapsedMs": 315,
+            "translated": "我们的火车在太阳落山前到达车站",
+            "pressedAt": 1795835541220.8,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "The small museum opens its doors to visitors after breakfast.",
+            "elapsedMs": 298,
+            "translated": "小博物馆在早餐后向游客敞开大门。",
+            "pressedAt": 1795835541854,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "A red bicycle was leaning against the wall beside the garden.",
+            "elapsedMs": 329,
+            "translated": "一辆红色自行车靠在花园旁边的墙上",
+            "pressedAt": 1795835542473.3,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "We watched the children play by the lake on a sunny afternoon.",
+            "elapsedMs": 416,
+            "translated": "我们在一个阳光明媚的下午 看着孩子们在湖边玩耍",
+            "pressedAt": 1795835543154.5,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "Please leave your books on the table near the open window.",
+            "elapsedMs": 399,
+            "translated": "请把书放在桌子上 窗子开着",
+            "pressedAt": 1795835543921.8,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "The workers finished repairing the road before the first snow fell.",
+            "elapsedMs": 364,
+            "translated": "工人在第一次雪落之前完成了道路修复工作。",
+            "pressedAt": 1795835544704.6,
+            "titleAtFirstRender": "Reading benchmark"
+          }
+        ],
+        "titleSettledBeforeRestore": true,
+        "edge": "158.0.4370.45",
+        "cpu": "Intel(R) Core(TM) Ultra 7 256V",
+        "platform": "win32 10.0.26200",
+        "workerTargetsBeforeFirst": 0,
+        "offscreenPresentBeforeFirst": false,
+        "firstAfterRestartMs": 2662,
+        "warmMedianMs": 347,
+        "warmRangeMs": [
+          298,
+          416
+        ],
+        "scroll": {
+          "elapsedMs": 589,
+          "translated": "After lunch we walked home along the river under a clear sky.\n午餐后我们沿着河走回家 在晴朗的天空下",
+          "firstVisible": "Many trees grow around the square in front of city hall.\n许多树木在广场周围的市政厅前生长。"
+        },
+        "workerTargetsAfterTranslation": 0,
+        "launchMode": "headless Edge, disposable persistent profile",
+        "focusPolicy": "no foreground window, no focus manipulation"
+      },
+      {
+        "model": "fluentread/opus-zh-en",
+        "modelState": "ready",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh-CN",
+        "cache": false,
+        "method": "Edge Alt+T to visible Chinese on a fresh static page per sentence. Browser offline during every translation; translation cache off; the installed model remains warm. Cold trial follows browser restart. Both runs wait for the translated title before restoring the original.",
+        "diagnostics": [],
+        "readings": [
+          {
+            "source": "The library opens every morning and lends books to local readers.",
+            "elapsedMs": 1313,
+            "translated": "图书馆每天上午开放,向当地读者借书。",
+            "pressedAt": 1795835568555.3,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "A blue bus crossed the old bridge before the rain started.",
+            "elapsedMs": 397,
+            "translated": "雨还没下雨,一辆蓝色巴士就越过了旧桥。",
+            "pressedAt": 1795835570203.9001,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "The farmer sells fresh vegetables at the market every Sunday.",
+            "elapsedMs": 330,
+            "translated": "农民们每周日都在市场销售新鲜蔬菜。",
+            "pressedAt": 1795835571037.6,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "Our train arrived at the station just before the sun went down.",
+            "elapsedMs": 331,
+            "translated": "我们的火车在太阳落山前到达车站",
+            "pressedAt": 1795835571719.9,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "The small museum opens its doors to visitors after breakfast.",
+            "elapsedMs": 314,
+            "translated": "小博物馆在早餐后向游客敞开大门。",
+            "pressedAt": 1795835572387.0999,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "A red bicycle was leaning against the wall beside the garden.",
+            "elapsedMs": 331,
+            "translated": "一辆红色自行车靠在花园旁边的墙上",
+            "pressedAt": 1795835573138.7,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "We watched the children play by the lake on a sunny afternoon.",
+            "elapsedMs": 398,
+            "translated": "我们在一个阳光明媚的下午 看着孩子们在湖边玩耍",
+            "pressedAt": 1795835573786.5,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "Please leave your books on the table near the open window.",
+            "elapsedMs": 314,
+            "translated": "请把书放在桌子上 窗子开着",
+            "pressedAt": 1795835574536.9,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "The workers finished repairing the road before the first snow fell.",
+            "elapsedMs": 348,
+            "translated": "工人在第一次雪落之前完成了道路修复工作。",
+            "pressedAt": 1795835575170,
+            "titleAtFirstRender": "Reading benchmark"
+          }
+        ],
+        "titleSettledBeforeRestore": true,
+        "edge": "158.0.4370.45",
+        "cpu": "Intel(R) Core(TM) Ultra 7 256V",
+        "platform": "win32 10.0.26200",
+        "workerTargetsBeforeFirst": 0,
+        "offscreenPresentBeforeFirst": false,
+        "firstAfterRestartMs": 1313,
+        "warmMedianMs": 331,
+        "warmRangeMs": [
+          314,
+          398
+        ],
+        "scroll": {
+          "elapsedMs": 571,
+          "translated": "After lunch we walked home along the river under a clear sky.\n午餐后我们沿着河走回家 在晴朗的天空下",
+          "firstVisible": "Many trees grow around the square in front of city hall.\n许多树木在广场周围的市政厅前生长。"
+        },
+        "workerTargetsAfterTranslation": 0,
+        "launchMode": "headless Edge, disposable persistent profile",
+        "focusPolicy": "no foreground window, no focus manipulation"
+      },
+      {
+        "model": "fluentread/opus-zh-en",
+        "modelState": "ready",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh-CN",
+        "cache": false,
+        "method": "Edge Alt+T to visible Chinese on a fresh static page per sentence. Browser offline during every translation; translation cache off; the installed model remains warm. Cold trial follows browser restart. Both runs wait for the translated title before restoring the original.",
+        "diagnostics": [],
+        "readings": [
+          {
+            "source": "The library opens every morning and lends books to local readers.",
+            "elapsedMs": 1546,
+            "translated": "图书馆每天上午开放,向当地读者借书。",
+            "pressedAt": 1795835578138.9001,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "A blue bus crossed the old bridge before the rain started.",
+            "elapsedMs": 447,
+            "translated": "雨还没下雨,一辆蓝色巴士就越过了旧桥。",
+            "pressedAt": 1795835580187.3,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "The farmer sells fresh vegetables at the market every Sunday.",
+            "elapsedMs": 380,
+            "translated": "农民们每周日都在市场销售新鲜蔬菜。",
+            "pressedAt": 1795835581020.9,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "Our train arrived at the station just before the sun went down.",
+            "elapsedMs": 398,
+            "translated": "我们的火车在太阳落山前到达车站",
+            "pressedAt": 1795835581836.9,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "The small museum opens its doors to visitors after breakfast.",
+            "elapsedMs": 368,
+            "translated": "小博物馆在早餐后向游客敞开大门。",
+            "pressedAt": 1795835582604.1,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "A red bicycle was leaning against the wall beside the garden.",
+            "elapsedMs": 385,
+            "translated": "一辆红色自行车靠在花园旁边的墙上",
+            "pressedAt": 1795835583437.3,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "We watched the children play by the lake on a sunny afternoon.",
+            "elapsedMs": 480,
+            "translated": "我们在一个阳光明媚的下午 看着孩子们在湖边玩耍",
+            "pressedAt": 1795835584187.4001,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "Please leave your books on the table near the open window.",
+            "elapsedMs": 397,
+            "translated": "请把书放在桌子上 窗子开着",
+            "pressedAt": 1795835585103.8,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "The workers finished repairing the road before the first snow fell.",
+            "elapsedMs": 397,
+            "translated": "工人在第一次雪落之前完成了道路修复工作。",
+            "pressedAt": 1795835585970.9,
+            "titleAtFirstRender": "Reading benchmark"
+          }
+        ],
+        "titleSettledBeforeRestore": true,
+        "edge": "158.0.4370.45",
+        "cpu": "Intel(R) Core(TM) Ultra 7 256V",
+        "platform": "win32 10.0.26200",
+        "workerTargetsBeforeFirst": 0,
+        "offscreenPresentBeforeFirst": false,
+        "firstAfterRestartMs": 1546,
+        "warmMedianMs": 397,
+        "warmRangeMs": [
+          368,
+          480
+        ],
+        "scroll": {
+          "elapsedMs": 733,
+          "translated": "After lunch we walked home along the river under a clear sky.\n午餐后我们沿着河走回家 在晴朗的天空下",
+          "firstVisible": "Many trees grow around the square in front of city hall.\n许多树木在广场周围的市政厅前生长。"
+        },
+        "workerTargetsAfterTranslation": 0,
+        "launchMode": "headless Edge, disposable persistent profile",
+        "focusPolicy": "no foreground window, no focus manipulation"
+      }
+    ],
+    "lite": [
+      {
+        "model": "fluentread/opus-zh-en",
+        "modelState": "ready",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh-CN",
+        "cache": false,
+        "method": "Edge Alt+T to visible Chinese on a fresh static page per sentence. Browser offline during every translation; translation cache off; the installed model remains warm. Cold trial follows browser restart. Both runs wait for the translated title before restoring the original.",
+        "diagnostics": [],
+        "readings": [
+          {
+            "source": "The library opens every morning and lends books to local readers.",
+            "elapsedMs": 1490,
+            "translated": "图书馆每天上午开放,向当地读者借书。",
+            "pressedAt": 1795835547972,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "A blue bus crossed the old bridge before the rain started.",
+            "elapsedMs": 414,
+            "translated": "雨还没下雨,一辆蓝色巴士就越过了旧桥。",
+            "pressedAt": 1795835549972,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "The farmer sells fresh vegetables at the market every Sunday.",
+            "elapsedMs": 348,
+            "translated": "农民们每周日都在市场销售新鲜蔬菜。",
+            "pressedAt": 1795835550820.7,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "Our train arrived at the station just before the sun went down.",
+            "elapsedMs": 381,
+            "translated": "我们的火车在太阳落山前到达车站",
+            "pressedAt": 1795835551587.5999,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "The small museum opens its doors to visitors after breakfast.",
+            "elapsedMs": 337,
+            "translated": "小博物馆在早餐后向游客敞开大门。",
+            "pressedAt": 1795835552514.8,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "A red bicycle was leaning against the wall beside the garden.",
+            "elapsedMs": 316,
+            "translated": "一辆红色自行车靠在花园旁边的墙上",
+            "pressedAt": 1795835553253.9001,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "We watched the children play by the lake on a sunny afternoon.",
+            "elapsedMs": 397,
+            "translated": "我们在一个阳光明媚的下午 看着孩子们在湖边玩耍",
+            "pressedAt": 1795835553971.2002,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "Please leave your books on the table near the open window.",
+            "elapsedMs": 330,
+            "translated": "请把书放在桌子上 窗子开着",
+            "pressedAt": 1795835554805.5,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "The workers finished repairing the road before the first snow fell.",
+            "elapsedMs": 430,
+            "translated": "工人在第一次雪落之前完成了道路修复工作。",
+            "pressedAt": 1795835555554.9,
+            "titleAtFirstRender": "Reading benchmark"
+          }
+        ],
+        "titleSettledBeforeRestore": true,
+        "edge": "158.0.4370.45",
+        "cpu": "Intel(R) Core(TM) Ultra 7 256V",
+        "platform": "win32 10.0.26200",
+        "workerTargetsBeforeFirst": 0,
+        "offscreenPresentBeforeFirst": false,
+        "firstAfterRestartMs": 1490,
+        "warmMedianMs": 364.5,
+        "warmRangeMs": [
+          316,
+          430
+        ],
+        "scroll": {
+          "elapsedMs": 539,
+          "translated": "After lunch we walked home along the river under a clear sky.\n午餐后我们沿着河走回家 在晴朗的天空下",
+          "firstVisible": "Many trees grow around the square in front of city hall.\n许多树木在广场周围的市政厅前生长。"
+        },
+        "workerTargetsAfterTranslation": 0,
+        "launchMode": "headless Edge, disposable persistent profile",
+        "focusPolicy": "no foreground window, no focus manipulation"
+      },
+      {
+        "model": "fluentread/opus-zh-en",
+        "modelState": "ready",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh-CN",
+        "cache": false,
+        "method": "Edge Alt+T to visible Chinese on a fresh static page per sentence. Browser offline during every translation; translation cache off; the installed model remains warm. Cold trial follows browser restart. Both runs wait for the translated title before restoring the original.",
+        "diagnostics": [],
+        "readings": [
+          {
+            "source": "The library opens every morning and lends books to local readers.",
+            "elapsedMs": 1335,
+            "translated": "图书馆每天上午开放,向当地读者借书。",
+            "pressedAt": 1795835558538.7002,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "A blue bus crossed the old bridge before the rain started.",
+            "elapsedMs": 414,
+            "translated": "雨还没下雨,一辆蓝色巴士就越过了旧桥。",
+            "pressedAt": 1795835560287.7,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "The farmer sells fresh vegetables at the market every Sunday.",
+            "elapsedMs": 331,
+            "translated": "农民们每周日都在市场销售新鲜蔬菜。",
+            "pressedAt": 1795835561104.4001,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "Our train arrived at the station just before the sun went down.",
+            "elapsedMs": 314,
+            "translated": "我们的火车在太阳落山前到达车站",
+            "pressedAt": 1795835561854.1,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "The small museum opens its doors to visitors after breakfast.",
+            "elapsedMs": 430,
+            "translated": "小博物馆在早餐后向游客敞开大门。",
+            "pressedAt": 1795835562571.1,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "A red bicycle was leaning against the wall beside the garden.",
+            "elapsedMs": 317,
+            "translated": "一辆红色自行车靠在花园旁边的墙上",
+            "pressedAt": 1795835563454.2,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "We watched the children play by the lake on a sunny afternoon.",
+            "elapsedMs": 383,
+            "translated": "我们在一个阳光明媚的下午 看着孩子们在湖边玩耍",
+            "pressedAt": 1795835564186.4001,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "Please leave your books on the table near the open window.",
+            "elapsedMs": 314,
+            "translated": "请把书放在桌子上 窗子开着",
+            "pressedAt": 1795835565003.9001,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "The workers finished repairing the road before the first snow fell.",
+            "elapsedMs": 332,
+            "translated": "工人在第一次雪落之前完成了道路修复工作。",
+            "pressedAt": 1795835565703,
+            "titleAtFirstRender": "Reading benchmark"
+          }
+        ],
+        "titleSettledBeforeRestore": true,
+        "edge": "158.0.4370.45",
+        "cpu": "Intel(R) Core(TM) Ultra 7 256V",
+        "platform": "win32 10.0.26200",
+        "workerTargetsBeforeFirst": 0,
+        "offscreenPresentBeforeFirst": false,
+        "firstAfterRestartMs": 1335,
+        "warmMedianMs": 331.5,
+        "warmRangeMs": [
+          314,
+          430
+        ],
+        "scroll": {
+          "elapsedMs": 538,
+          "translated": "After lunch we walked home along the river under a clear sky.\n午餐后我们沿着河走回家 在晴朗的天空下",
+          "firstVisible": "Many trees grow around the square in front of city hall.\n许多树木在广场周围的市政厅前生长。"
+        },
+        "workerTargetsAfterTranslation": 0,
+        "launchMode": "headless Edge, disposable persistent profile",
+        "focusPolicy": "no foreground window, no focus manipulation"
+      },
+      {
+        "model": "fluentread/opus-zh-en",
+        "modelState": "ready",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh-CN",
+        "cache": false,
+        "method": "Edge Alt+T to visible Chinese on a fresh static page per sentence. Browser offline during every translation; translation cache off; the installed model remains warm. Cold trial follows browser restart. Both runs wait for the translated title before restoring the original.",
+        "diagnostics": [],
+        "readings": [
+          {
+            "source": "The library opens every morning and lends books to local readers.",
+            "elapsedMs": 1233,
+            "translated": "图书馆每天上午开放,向当地读者借书。",
+            "pressedAt": 1795835589903.7998,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "A blue bus crossed the old bridge before the rain started.",
+            "elapsedMs": 463,
+            "translated": "雨还没下雨,一辆蓝色巴士就越过了旧桥。",
+            "pressedAt": 1795835591570.6,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "The farmer sells fresh vegetables at the market every Sunday.",
+            "elapsedMs": 434,
+            "translated": "农民们每周日都在市场销售新鲜蔬菜。",
+            "pressedAt": 1795835592505.1,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "Our train arrived at the station just before the sun went down.",
+            "elapsedMs": 414,
+            "translated": "我们的火车在太阳落山前到达车站",
+            "pressedAt": 1795835593454.9,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "The small museum opens its doors to visitors after breakfast.",
+            "elapsedMs": 364,
+            "translated": "小博物馆在早餐后向游客敞开大门。",
+            "pressedAt": 1795835594369.9,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "A red bicycle was leaning against the wall beside the garden.",
+            "elapsedMs": 414,
+            "translated": "一辆红色自行车靠在花园旁边的墙上",
+            "pressedAt": 1795835595186.0999,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "We watched the children play by the lake on a sunny afternoon.",
+            "elapsedMs": 481,
+            "translated": "我们在一个阳光明媚的下午 看着孩子们在湖边玩耍",
+            "pressedAt": 1795835595969.9001,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "Please leave your books on the table near the open window.",
+            "elapsedMs": 431,
+            "translated": "请把书放在桌子上 窗子开着",
+            "pressedAt": 1795835596969.9,
+            "titleAtFirstRender": "Reading benchmark"
+          },
+          {
+            "source": "The workers finished repairing the road before the first snow fell.",
+            "elapsedMs": 414,
+            "translated": "工人在第一次雪落之前完成了道路修复工作。",
+            "pressedAt": 1795835597803.2,
+            "titleAtFirstRender": "Reading benchmark"
+          }
+        ],
+        "titleSettledBeforeRestore": true,
+        "edge": "158.0.4370.45",
+        "cpu": "Intel(R) Core(TM) Ultra 7 256V",
+        "platform": "win32 10.0.26200",
+        "workerTargetsBeforeFirst": 0,
+        "offscreenPresentBeforeFirst": false,
+        "firstAfterRestartMs": 1233,
+        "warmMedianMs": 422.5,
+        "warmRangeMs": [
+          364,
+          481
+        ],
+        "scroll": {
+          "elapsedMs": 764,
+          "translated": "After lunch we walked home along the river under a clear sky.\n午餐后我们沿着河走回家 在晴朗的天空下",
+          "firstVisible": "Many trees grow around the square in front of city hall.\n许多树木在广场周围的市政厅前生长。"
+        },
+        "workerTargetsAfterTranslation": 0,
+        "launchMode": "headless Edge, disposable persistent profile",
+        "focusPolicy": "no foreground window, no focus manipulation"
+      }
+    ]
+  }
+}

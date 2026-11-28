@@ -6,6 +6,8 @@ Read the original and translation together in Microsoft Edge. The extension prio
 
 ## Build and load in Edge
 
+To install, download and extract the Edge ZIP from [GitHub Releases](https://github.com/NoGod3524/TransLITEration/releases). Open `edge://extensions`, enable **Developer mode**, choose **Load unpacked**, and select the extracted folder containing `manifest.json`. The release includes its checksum and corresponding source.
+
 Use Node.js 22.23.4 as pinned in `.nvmrc` and the pnpm version in `package.json`. From the directory containing `package.json`, run
 
 ```sh
@@ -17,17 +19,19 @@ Open `edge://extensions`, turn on **Developer mode**, choose **Load unpacked**, 
 
 ## Translation options
 
-- **On your device.** Open the extension and download the Chinese–English language pack (239 MB) once. After the download, supported text translates offline. You can also select a running Ollama service in settings.
-- **With your own API.** Open the OpenAI-compatible provider settings, enter your service address, key and model, then select that provider. It receives the text you translate and bills according to your account. TransLITEration has no in-app purchases.
-- **YouTube.** Open a captioned video, choose bilingual subtitles in the extension's video controls, and keep playing or enter fullscreen. The Chinese line can briefly follow the original after a large seek while the local model translates. [Video controls](./docs/guide/video-subtitles.md)
+- **On your device.** Open Settings and download a language pack. The Chinese–English pack is about 239 MB and translates supported text offline after download.
+- **With your own API.** Choose My API and enter an OpenAI-compatible address, model and key, if required. A local server such as Ollama can use its OpenAI-compatible endpoint. TransLITEration has no in-app purchases. [Privacy policy](./PRIVACY.md)
+- **Bilingual subtitles.** Open a supported video with a caption track and choose Bilingual in the player’s TransLITEration menu. The translation uses the provider selected in Settings.
 
 ## Edge size and offline speed
 
-The Edge download is 20.98 MB (68.58 MB unpacked). On an Intel Core Ultra 7 256V, using the optional Chinese–English pack with Edge 158.0.4370.33 offline and the translation cache disabled, the first short English sentence appeared in Chinese 5.38 s after pressing **Alt + T** following a browser restart. The next eight different sentences had a median of 5.45 s and a range of 2.30–10.41 s. [Sentences, translations and individual timings](./docs/development/benchmarks/edge-offline-translation.json)
+This edition ships the CPU build of ONNX Runtime for on-device OPUS translation. The build runs the locked Binaryen optimizer and checks that the smaller WASM preserves the imported and exported interface. Models download separately. The extension uses the browser’s scroll completion event to start translating newly visible text and retains a timer for browsers without that event.
+
+In v0.1.0, the runtime WASM shrank from 12.94 MB to 11.48 MB, and the Edge ZIP from 9.70 MB to 9.64 MB. Over three offline restarts per build with the model downloaded and the translation cache disabled, the first-translation median was 1.22 s before optimization and 1.37 s after. Scroll-to-translation went from 635 ms to 619 ms. The nine short-page translations matched exactly. [See the measurements](./docs/development/benchmarks/edge-onnx-runtime-ab.json).
 
 ## Source and license
 
-TransLITEration is an independently maintained fork of [FluentRead 0.0.42](https://github.com/FluentRead/FluentRead/tree/6c7754a016890c3be13e583026ef47d69c95c836). The changes prepared on 2026-11-23 make local translation the default, expose local and API settings in the popup, use regular-weight webpage translations, and preserve links, glossary entries and inline formatting during local translation. The webpage and video subtitle engines originate in FluentRead.
+TransLITEration is an independently maintained fork of [FluentRead 0.0.42](https://github.com/FluentRead/FluentRead/tree/6c7754a016890c3be13e583026ef47d69c95c836). This edition focuses on bilingual webpage and caption translation through on-device models or a user-configured API. The webpage and subtitle engines originate in FluentRead. [Dated changes and attribution](./NOTICE)
 
 The source is distributed under the [GNU GPL v3](./LICENSE). The Edge download includes the license and [fork notice](./NOTICE). The original contributors retain their copyrights. Third-party components retain the terms listed in the [notices](./public/third-party-notices/) and [font credits](./assets/interface-fonts/NOTICE.md). Language packs download separately.
 

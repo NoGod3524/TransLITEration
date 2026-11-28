@@ -256,7 +256,8 @@ export function withFullPageRestorationAnchors<T>(callback: () => T, changedNode
 
 export interface FullPageScrollController {
     readonly isScrolling: boolean;
-    note(): void;
+    note(surface?: EventTarget | null): void;
+    finish(surface: EventTarget | null): void;
     defer(target: HTMLElement): boolean;
     dispose(): void;
 }
@@ -268,12 +269,14 @@ export function createFullPageScrollController(options: {
 }): FullPageScrollController {
     let scrolling = false;
     let idleTimer: number | null = null;
+    let currentSurface: EventTarget | null | undefined;
     const deferredTargets = new Set<HTMLElement>();
 
     const settle = (): void => {
         idleTimer = null;
         if (!options.isActive()) return;
         scrolling = false;
+        currentSurface = undefined;
         const targets = [...deferredTargets];
         deferredTargets.clear();
         options.onIdle(targets);
@@ -282,11 +285,17 @@ export function createFullPageScrollController(options: {
 
     return {
         get isScrolling(): boolean { return scrolling; },
-        note(): void {
+        note(surface): void {
             if (!options.isActive()) return;
             scrolling = true;
+            currentSurface = surface;
             if (idleTimer !== null) window.clearTimeout(idleTimer);
             idleTimer = window.setTimeout(settle, FULL_PAGE_SCROLL_IDLE_MS);
+        },
+        finish(surface): void {
+            if (!scrolling || surface !== currentSurface || idleTimer === null) return;
+            window.clearTimeout(idleTimer);
+            settle();
         },
         defer(target: HTMLElement): boolean {
             if (!scrolling || !target.isConnected) return false;
@@ -297,6 +306,7 @@ export function createFullPageScrollController(options: {
             if (idleTimer !== null) window.clearTimeout(idleTimer);
             idleTimer = null;
             scrolling = false;
+            currentSurface = undefined;
             deferredTargets.clear();
         },
     };

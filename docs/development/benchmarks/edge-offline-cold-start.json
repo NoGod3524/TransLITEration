@@ -1,0 +1,140 @@
+{
+  "date": "2026-11-23",
+  "build": "TransLITEration 0.0.42 Edge development build",
+  "method": "Edge Alt+T to visible Chinese on a fresh static page per sentence. Browser offline during every translation; translation cache off; the installed model remains warm. Cold trial follows browser restart. Both runs wait for the translated title before restoring the original.",
+  "launchMode": "headless Edge, disposable persistent profile",
+  "focusPolicy": "no foreground window, no focus manipulation",
+  "windowPlacement": "Headless Edge. No desktop window.",
+  "executionScope": "English to Chinese, the same nine static loopback pages and scroll fixture as the preceding test. One full run and two independent first-sentence runs per build. The same downloaded language pack and temporary Edge profile were reused. No build was running during measurement.",
+  "trialOrder": [
+    "before-full",
+    "after-full",
+    "after-2",
+    "before-2",
+    "before-3",
+    "after-3"
+  ],
+  "cpu": "Intel(R) Core(TM) Ultra 7 256V",
+  "edge": "158.0.4370.33",
+  "model": "fluentread/opus-zh-en",
+  "coldSamplesMs": {
+    "before": [
+      4100,
+      3813,
+      3671
+    ],
+    "after": [
+      2606,
+      2404,
+      2574
+    ]
+  },
+  "coldMedianMs": {
+    "before": 3813,
+    "after": 2574
+  },
+  "warmMedianMs": {
+    "before": 445.5,
+    "after": 595.5
+  },
+  "warmRangeMs": {
+    "before": [
+      384,
+      576
+    ],
+    "after": [
+      518,
+      682
+    ]
+  },
+  "offscreenPresentBeforeFirst": {
+    "before": [
+      false,
+      false,
+      false
+    ],
+    "after": [
+      false,
+      false,
+      false
+    ]
+  },
+  "wordingVariations": 2,
+  "readings": [
+    {
+      "source": "The library opens every morning and lends books to local readers.",
+      "beforeMs": 4100,
+      "afterMs": 2606,
+      "beforeTranslation": "图书馆每天上午开放,向当地读者借书。",
+      "afterTranslation": "图书馆每天上午开放,向当地读者借书。"
+    },
+    {
+      "source": "A blue bus crossed the old bridge before the rain started.",
+      "beforeMs": 576,
+      "afterMs": 660,
+      "beforeTranslation": "雨还没下雨,一辆蓝色巴士就越过了老桥",
+      "afterTranslation": "雨还没下雨,一辆蓝色巴士就越过了旧桥。"
+    },
+    {
+      "source": "The farmer sells fresh vegetables at the market every Sunday.",
+      "beforeMs": 483,
+      "afterMs": 593,
+      "beforeTranslation": "农民们每周日都在市场销售新鲜蔬菜。",
+      "afterTranslation": "农民们每周日都在市场销售新鲜蔬菜。"
+    },
+    {
+      "source": "Our train arrived at the station just before the sun went down.",
+      "beforeMs": 429,
+      "afterMs": 598,
+      "beforeTranslation": "我们的火车在太阳落山前到达车站",
+      "afterTranslation": "我们的火车在太阳落山前到达车站"
+    },
+    {
+      "source": "The small museum opens its doors to visitors after breakfast.",
+      "beforeMs": 384,
+      "afterMs": 545,
+      "beforeTranslation": "小博物馆在早餐后向游客敞开大门。",
+      "afterTranslation": "小博物馆在早餐后向游客敞开大门。"
+    },
+    {
+      "source": "A red bicycle was leaning against the wall beside the garden.",
+      "beforeMs": 461,
+      "afterMs": 628,
+      "beforeTranslation": "一辆红色自行车靠在花园旁边的墙上",
+      "afterTranslation": "一辆红色自行车靠在花园旁边的墙上"
+    },
+    {
+      "source": "We watched the children play by the lake on a sunny afternoon.",
+      "beforeMs": 562,
+      "afterMs": 682,
+      "beforeTranslation": "我们在一个阳光明媚的下午 看着孩子们在湖边玩耍",
+      "afterTranslation": "我们在一个阳光明媚的下午 看着孩子们在湖边玩耍"
+    },
+    {
+      "source": "Please leave your books on the table near the open window.",
+      "beforeMs": 430,
+      "afterMs": 518,
+      "beforeTranslation": "请把书放在桌子上 窗子开着",
+      "afterTranslation": "请把书放在桌子上 窗子开着"
+    },
+    {
+      "source": "The workers finished repairing the road before the first snow fell.",
+      "beforeMs": 428,
+      "afterMs": 583,
+      "beforeTranslation": "工人在第一次雪落之前修完公路。",
+      "afterTranslation": "工人在第一次雪落之前完成了道路修复工作。"
+    }
+  ],
+  "scrollAfter": {
+    "elapsedMs": 990,
+    "translated": "After lunch we walked home along the river under a clear sky.\n午餐后我们沿着河走回家 在晴朗的天空下",
+    "firstVisible": "Many trees grow around the square in front of city hall.\n许多树木在广场周围的市政厅前生长。"
+  },
+  "edgeZipBytes": {
+    "before": 21606731,
+    "after": 21606786
+  },
+  "edgeUnpackedBytes": 68577826,
+  "edgeFiles": 559,
+  "diagnostics": []
+}

@@ -420,8 +420,10 @@ export function closeVideoMenuDisclosure(menu: HTMLElement): boolean {
 /** 关闭菜单或离开工具页时重置临时内容，不移动焦点或改动用户偏好。 */
 export function resetVideoMenuDisclosures(menu: HTMLElement): void {
     closeVideoMenuReadingHelp(menu);
-    menu.querySelector<HTMLElement>('[data-subtitle-downloads]')!.hidden = true;
-    menu.querySelector('[data-action="toggle-subtitle-downloads"]')!.setAttribute('aria-expanded', 'false');
+    const downloads = menu.querySelector<HTMLElement>('[data-subtitle-downloads]');
+    if (!downloads) return;
+    downloads.hidden = true;
+    menu.querySelector('[data-action="toggle-subtitle-downloads"]')?.setAttribute('aria-expanded', 'false');
     syncDownloadGroupVisibility(menu);
 }
 
@@ -444,6 +446,18 @@ export function createVideoPlayerMenu(language: UiLanguage, withLocalGeneration:
     menu.setAttribute('role', 'menu');
     menu.setAttribute('aria-label', translateVideoUi('video.menuAriaLabel', language));
     markVideoUi(menu);
+    if (import.meta.env.TRANSLITERATION_LITE) {
+        const main = createTextElement('div', 'fluent-read-video-menu-main', '');
+        const body = createTextElement('div', 'fluent-read-video-menu-body', '');
+        const display = createTextElement('div', 'fluent-read-video-menu-section fluent-read-video-menu-display', '');
+        display.append(createModeGroup(language), createSubtitleOrderRow(language), createTimingRow(language));
+        if (withLocalGeneration) display.append(createSourceStatus(language));
+        body.append(display);
+        main.append(body);
+        menu.append(createHeader(language, false), main);
+        menu.dataset.compact = 'false';
+        return menu;
+    }
     menu.addEventListener('pointerleave', event => {
         const row = menu.querySelector<HTMLElement>('.fluent-read-video-menu-reading')!;
         const toggle = row.querySelector('[data-action="toggle-reading-annotation"]');

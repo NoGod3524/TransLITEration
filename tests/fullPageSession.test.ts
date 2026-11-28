@@ -21,7 +21,7 @@ function fixture() {
         translationConfig: {service: 'google', model: '', thinking: false, sourceLanguage: 'en', targetLanguage: 'zh-Hans',
             useCache: true, enableAIContext: false, enableAIMultiSegment: false, displayMode: 'bilingual', style: 0} satisfies FullPageTranslationConfigSnapshot,
         progressSessionId: 7, observer, mutationObserver,
-        scrollController: {isScrolling: false, note: vi.fn(), defer: vi.fn(() => true), dispose: vi.fn()},
+        scrollController: {isScrolling: false, note: vi.fn(), finish: vi.fn(), defer: vi.fn(() => true), dispose: vi.fn()},
         createAbortError: () => Object.assign(new Error('Restored'), {name: 'AbortError'}),
         clearTimeout: vi.fn(), clearModalPresentation: vi.fn(), releaseSourceStability: vi.fn(), finishProgress: vi.fn(),
     };

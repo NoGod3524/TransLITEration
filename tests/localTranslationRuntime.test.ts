@@ -127,7 +127,7 @@ describe('local translation paragraph language detection', () => {
         match: async (key: string) => entries.get(key)?.clone(),
         put: async (key: string, value: Response) => {entries.set(key, value.clone());},
         delete: async (key: string) => entries.delete(key),
-        keys: async (key: string) => [...entries.keys()].filter(value => value.split('?')[0] === key.split('?')[0]).map(value => new Request(value)),
+        keys: async (key?: string) => [...entries.keys()].filter(value => key === undefined || value.split('?')[0] === key.split('?')[0]).map(value => new Request(value)),
       };
     }});
     const artifact = await import('@/src/features/local-translation/offscreen/artifactStore');

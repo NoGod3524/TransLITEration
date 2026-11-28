@@ -20,11 +20,11 @@ beforeEach(() => {vi.resetModules();vi.resetAllMocks();mocks.threads.mockReturnV
     mocks.pipeline.mockResolvedValue(Object.assign(vi.fn(async () => [{translation_text: '你好'}]), {dispose: mocks.dispose}));});
 afterEach(() => {vi.useRealTimers();vi.unstubAllGlobals();});
 async function start() {
-    const postMessage = vi.fn(), addEventListener = vi.fn();
-    vi.stubGlobal('self', {postMessage, addEventListener, setTimeout, clearTimeout, location: {href: 'chrome-extension://test/localTranslationWorker.js'}});
+    const postMessage = vi.fn(), addEventListener = vi.fn(), schedule = vi.fn(setTimeout);
+    vi.stubGlobal('self', {postMessage, addEventListener, setTimeout: schedule, clearTimeout, location: {href: 'chrome-extension://test/localTranslationWorker.js'}});
     (await import('@/src/app/offscreen/localTranslationWorker')).startLocalTranslationWorkerApp();
     const listener = addEventListener.mock.calls[0][1] as (event: {data: unknown}) => void;
-    return {postMessage, send: (value: unknown) => listener({data: value})};
+    return {postMessage, schedule, send: (value: unknown) => listener({data: value})};
 }
 const command = {type: 'translate', model: LOCAL_TRANSLATION_MODEL_IDS.opusZhEn, text: 'Hello', sourceLanguage: 'en', targetLanguage: 'zh'};
 it('keeps glossary, inline code, privacy and structural markers out of the model', async () => {
@@ -38,6 +38,7 @@ it('keeps glossary, inline code, privacy and structural markers out of the model
     const expected = begin + '阅读 ' + term + ' <g1>解释</g1> ' + code + '/' + privacy + '.' + end;
     expect(await reply(scope, {...command, text: original, requestId: 1})).toMatchObject({success: true, result: expected});
     expect(inference.mock.calls.map(([text]) => text)).toEqual(['Read', 'explain']);
+    expect(scope.schedule.mock.calls.filter(([, delay]) => delay === 0)).toHaveLength(1);
 });
 
 async function reply(scope: Awaited<ReturnType<typeof start>>, value: Record<string, unknown>) {
@@ -76,6 +77,7 @@ describe('actual local translation Worker message boundary', () => {
         scope.send({requestId: 2, type: 'translate', model: LOCAL_TRANSLATION_MODEL_IDS.opusZhEn, text: 'Hello', sourceLanguage: 'en', targetLanguage: 'zh'});
         await vi.waitFor(() => expect(scope.postMessage).toHaveBeenCalledTimes(2));
         expect(scope.postMessage.mock.calls[1][0]).toMatchObject({requestId: 2, success: true, result: '你好', backend: 'wasm'});
+        expect(scope.schedule).not.toHaveBeenCalledWith(expect.any(Function), 0);
         scope.send({requestId: 3, type: 'dispose'});
         await vi.waitFor(() => expect(scope.postMessage).toHaveBeenCalledTimes(3));
         expect(mocks.dispose).toHaveBeenCalledOnce();expect(scope.postMessage).toHaveBeenLastCalledWith({requestId: 3, success: true});
@@ -91,7 +93,7 @@ describe('actual local translation Worker message boundary', () => {
         expect(mocks.forceSingleThread).toHaveBeenCalledOnce();expect(scope.postMessage.mock.calls[1][0]).toMatchObject({requestId: 2, success: true, result: '你好'});
     });
 
-    it('only loads verified cache artifacts, skips optional local probes, and configures the compressed WASM session once', async () => {
+    it('uses the packaged OPUS WASM paths and reuses a session loaded from verified artifacts', async () => {
         const wasm = {};mocks.env.backends.onnx.wasm = wasm;
         const legacyMatch = vi.fn().mockResolvedValue(new Response('legacy'));
         const open = vi.fn().mockResolvedValue({match: legacyMatch});vi.stubGlobal('caches', {open});
@@ -114,8 +116,15 @@ describe('actual local translation Worker message boundary', () => {
         mocks.artifacts.mockReturnValue([{repo: 'Xenova/opus-mt-en-zh', revision: 'pinned'}]);
         expect(await reply(scope, {...command, requestId: 1})).toMatchObject({success: true, result: '你好'});
         expect(await reply(scope, {...command, requestId: 2})).toMatchObject({success: true, result: '你好'});
-        expect(mocks.pipeline).toHaveBeenCalledOnce();expect(mocks.compressedWasm).toHaveBeenCalledOnce();
-        expect(mocks.pipeline).toHaveBeenCalledWith('translation', 'Xenova/opus-mt-en-zh', expect.objectContaining({revision: 'pinned', local_files_only: true}));
+        expect(mocks.pipeline).toHaveBeenCalledOnce();expect(mocks.compressedWasm).not.toHaveBeenCalled();
+        expect(mocks.pipeline).toHaveBeenCalledWith('translation', 'Xenova/opus-mt-en-zh', expect.objectContaining({
+            revision: 'pinned', local_files_only: true,
+            session_options: expect.objectContaining({
+                graphOptimizationLevel: 'basic',
+                enableCpuMemArena: true,
+                extra: expect.objectContaining({session: {disable_prepacking: '1'}}),
+            }),
+        }));
     });
 
     it('can retry the opposite OPUS direction after the previous model fails to dispose', async () => {
@@ -223,6 +232,7 @@ describe('actual local translation Worker message boundary', () => {
     });
 
     it('supports the multilingual pipeline and rejects empty output and non-Error initialization failures', async () => {
+        mocks.env.backends.onnx.wasm = {};
         const scope = await start(), multilingual = {...command, model: LOCAL_TRANSLATION_MODEL_IDS.m2m100};
         mocks.pipeline.mockRejectedValueOnce('failed to initialize');
         expect(await reply(scope, {...multilingual, requestId: 1})).toMatchObject({success: false, error: 'LOCAL_TRANSLATION_FAILED'});
@@ -230,7 +240,13 @@ describe('actual local translation Worker message boundary', () => {
         mocks.pipeline.mockResolvedValue(translator);
         for (const requestId of [2, 3]) expect(await reply(scope, {...multilingual, requestId})).toMatchObject({success: false, error: 'LOCAL_TRANSLATION_EMPTY'});
         expect(await reply(scope, {...multilingual, requestId: 4})).toMatchObject({success: true, result: '你好'});
-        expect(mocks.pipeline).toHaveBeenLastCalledWith('translation', LOCAL_TRANSLATION_MODEL_IDS.m2m100, expect.objectContaining({revision: 'main'}));
+        expect(mocks.compressedWasm).toHaveBeenCalledTimes(2);
+        expect(mocks.pipeline).toHaveBeenLastCalledWith('translation', LOCAL_TRANSLATION_MODEL_IDS.m2m100, expect.objectContaining({
+            revision: 'main', session_options: expect.objectContaining({
+                graphOptimizationLevel: 'all', enableCpuMemArena: false,
+                extra: {optimization: {disable_specified_optimizers: 'QDQSelectorActionTransformer'}},
+            }),
+        }));
     });
 
     it.each(['length', 'empty-choice', 'empty-content'] as const)('rejects Hunyuan %s output and can translate again on the same loaded engine', async mode => {

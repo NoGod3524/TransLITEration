@@ -2,7 +2,7 @@
  * @file src/features/local-translation/offscreen/translation.worker.ts
  *
  * 文件职责：在隔离 Worker 中运行轻量 OPUS 翻译和混元 Hy-MT2 翻译。
- * 主要内容：只读取已校验的离线模型；混元优先使用 WebGPU，OPUS 保持 CPU；复用有界线程与计算间歇，失败重建单线程 Worker，分句推理和重复保护约束资源与输出。
+ * 主要内容：只读取已校验的离线模型；混元优先使用 WebGPU，OPUS 使用 CPU、流式加载包内 WASM，并缩短会话图优化；复用有界线程和分句计算间歇，失败时支持单线程重试。
  * 模块边界：入站先经 feature 公共协议校验，不下载模型、不读取页面配置；空闲释放、请求取消和最终超时由外层 Worker 生命周期控制。
  */
 import {forceSingleThreadInference, localWasmThreads, paceLocalInference, paceLocalInitialization} from '@/src/shared/onnx/resources';
@@ -21,6 +21,8 @@ import {parseLocalTranslationWorkerRequest, type LocalTranslationWorkerRequest a
 
 type Translator = ((text: string, options?: Record<string, unknown>) => Promise<unknown>) & {dispose?: () => Promise<void>};
 const MAX_INFERENCE_MS = 90_000;
+const onnxRuntime = import.meta.env.TRANSLITERATION_LITE
+    ? 'fluent-read-ai/ort-wasm-simd-threaded' : 'fluent-read-ai/ort-wasm-simd-threaded.asyncify';
 let translator: Translator | undefined;
 let translatorRepository = '';
 let hunyuan: Wllama | undefined;
@@ -51,8 +53,8 @@ function configureEnvironment(): void {
     if (env.backends.onnx.wasm) {
         env.backends.onnx.wasm.numThreads = localWasmThreads();
         configureOnnxWasmBackend(env.backends.onnx.wasm, {
-            mjs: extensionUrl('fluent-read-ai/ort-wasm-simd-threaded.asyncify.mjs'),
-            wasm: extensionUrl('fluent-read-ai/ort-wasm-simd-threaded.asyncify.wasm'),
+            mjs: extensionUrl(`${onnxRuntime}.mjs`),
+            wasm: extensionUrl(`${onnxRuntime}.wasm`),
         });
     }
 }
@@ -70,24 +72,29 @@ async function dispose(): Promise<void> {
 }
 
 async function getTranslator(request: Extract<WorkerRequest, {type: 'translate'}>): Promise<Translator> {
-    const item = getLocalTranslationModel(request.model);
-    const repository = item.engine === 'opus'
+    const isOpus = getLocalTranslationModel(request.model).engine === 'opus';
+    const repository = isOpus
         ? resolveOpusTranslationRepository(request.model, request.sourceLanguage!, request.targetLanguage!) : request.model;
     if (translator && translatorRepository === repository) return translator;
     await dispose();
     const revision = getTranslationArtifacts(request.model).find((file) => file.repo === repository)?.revision || 'main';
     const create = () => pipeline('translation', repository, {
         device: 'wasm', dtype: LOCAL_TRANSLATION_DTYPE, revision, local_files_only: true,
-        // OPUS q8 的合并权重不兼容此 ORT 版本的 QDQ 转置优化；只排除此优化器，保留其余完整图优化。
+        // OPUS q8 使用基础图优化以缩短建图；旧模型保留原会话选项。
         session_options: {
-            graphOptimizationLevel: 'all',
-            extra: {optimization: {disable_specified_optimizers: 'QDQSelectorActionTransformer'}},
-            enableCpuMemArena: false, enableMemPattern: false, executionMode: 'sequential',
+            graphOptimizationLevel: isOpus ? 'basic' : 'all',
+            extra: {
+                optimization: {disable_specified_optimizers: 'QDQSelectorActionTransformer'},
+                // q8 OPUS 的短段翻译可直接使用原始权重，省去首次创建会话时的重排。
+                ...(isOpus ? {session: {disable_prepacking: '1'}} : {}),
+            },
+            enableCpuMemArena: isOpus, enableMemPattern: false, executionMode: 'sequential',
         },
     }) as unknown as Promise<Translator>;
     const wasm = env.backends.onnx.wasm;
-    translator = await paceLocalInitialization(() => wasm
-        ? withCompressedWasmBinary(wasm, extensionUrl('fluent-read-ai/ort-wasm-simd-threaded.asyncify.wasm'), create)
+    // OPUS 的原始 WASM 可直接流式初始化，避免在读取权重前把整个二进制缓冲进 JS。
+    translator = await paceLocalInitialization(() => wasm && !isOpus
+        ? withCompressedWasmBinary(wasm, extensionUrl(`${onnxRuntime}.wasm`), create)
         : create());
     translatorRepository = repository;
     backend = 'wasm';
@@ -141,8 +148,11 @@ async function translate(request: Extract<WorkerRequest, {type: 'translate'}>): 
     try {
         const chunks = localInferenceChunks(request.text);
         const results: string[] = [];
+        let hasTranslated = false;
         for (const {text: chunk, literal} of chunks) {
             if (literal) { results.push(chunk); continue; }
+            // 只在还有推理需要执行时让出线程，单句和末句可直接交还译文。
+            if (hasTranslated) await new Promise((resolve) => self.setTimeout(resolve, 0));
             let translated: string;
             if (isHunyuan) {
                 const response = await paceLocalInference(() => (engine as Wllama).createChatCompletion({
@@ -164,7 +174,7 @@ async function translate(request: Extract<WorkerRequest, {type: 'translate'}>): 
             if (abort.signal.aborted || stop.interrupted) throw new Error('LOCAL_TRANSLATION_TIMEOUT');
             assertLocalTranslationOutput(translated, chunk);
             results.push((chunk.match(/^\s*/u)?.[0] || '') + translated.trim() + (chunk.match(/\s*$/u)?.[0] || ''));
-            await new Promise((resolve) => self.setTimeout(resolve, 0));
+            hasTranslated = true;
         }
         return results.join('');
     } finally {

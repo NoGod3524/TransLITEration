@@ -1,0 +1,84 @@
+{
+  "date": "2026-11-23",
+  "model": "fluentread/opus-zh-en",
+  "edge": "158.0.4370.33",
+  "cpu": "Intel(R) Core(TM) Ultra 7 256V",
+  "method": "Edge Alt+T to visible Chinese on a fresh static page per sentence. Browser offline during every translation; translation cache off; the installed model remains warm. Cold trial follows browser restart. Both runs wait for the translated title before restoring the original.",
+  "before": {
+    "firstAfterRestartMs": 9903,
+    "warmMedianMs": 1333,
+    "warmRangeMs": [
+      930,
+      3586
+    ]
+  },
+  "after": {
+    "firstAfterRestartMs": 8246,
+    "warmMedianMs": 657,
+    "warmRangeMs": [
+      583,
+      820
+    ]
+  },
+  "readings": [
+    {
+      "source": "The library opens every morning and lends books to local readers.",
+      "translated": "图书馆每天上午开放,向当地读者借书。",
+      "beforeMs": 9903,
+      "afterMs": 8246
+    },
+    {
+      "source": "A blue bus crossed the old bridge before the rain started.",
+      "translated": "雨还没下雨,一辆蓝色巴士就越过了老桥",
+      "beforeMs": 1500,
+      "afterMs": 820
+    },
+    {
+      "source": "The farmer sells fresh vegetables at the market every Sunday.",
+      "translated": "农民们每周日都在市场销售新鲜蔬菜。",
+      "beforeMs": 1672,
+      "afterMs": 661
+    },
+    {
+      "source": "Our train arrived at the station just before the sun went down.",
+      "translated": "我们的火车在太阳落山前到达车站",
+      "beforeMs": 1070,
+      "afterMs": 640
+    },
+    {
+      "source": "The small museum opens its doors to visitors after breakfast.",
+      "translated": "小博物馆在早餐后向游客敞开大门。",
+      "beforeMs": 930,
+      "afterMs": 603
+    },
+    {
+      "source": "A red bicycle was leaning against the wall beside the garden.",
+      "translated": "一辆红色自行车靠在花园旁边的墙上",
+      "beforeMs": 3586,
+      "afterMs": 814
+    },
+    {
+      "source": "We watched the children play by the lake on a sunny afternoon.",
+      "translated": "我们在一个阳光明媚的下午 看着孩子们在湖边玩耍",
+      "beforeMs": 1623,
+      "afterMs": 806
+    },
+    {
+      "source": "Please leave your books on the table near the open window.",
+      "translated": "请把书放在桌子上 窗子开着",
+      "beforeMs": 1138,
+      "afterMs": 583
+    },
+    {
+      "source": "The workers finished repairing the road before the first snow fell.",
+      "translated": "工人在第一次雪落之前修完公路。",
+      "beforeMs": 1166,
+      "afterMs": 653
+    }
+  ],
+  "optimizedScroll": {
+    "elapsedMs": 1316,
+    "translated": "After lunch we walked home along the river under a clear sky.\n午餐后我们沿着河走回家 在晴朗的天空下",
+    "firstVisible": "Many trees grow around the square in front of city hall.\n许多树木在广场周围的市政厅前生长。"
+  }
+}
